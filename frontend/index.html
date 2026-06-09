@@ -3,215 +3,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CA Real Estate Advisor</title>
+    <title>Dr. Homeo — AI Homeopathic Consultant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
         :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #141414;
-            --bg-tertiary: #1a1a1a;
-            --bg-hover: #242424;
-            --text-primary: #fafafa;
-            --text-secondary: #a3a3a3;
-            --text-muted: #525252;
-            --accent: #e7c873;
-            --accent-hover: #d4b55f;
-            --border: #262626;
-            --shadow: rgba(0,0,0,0.4);
-            --selection-bg: #e7c873;
-            --selection-text: #0a0a0a;
-            --glass: rgba(20, 20, 20, 0.8);
-            --success: #22c55e;
-            --danger: #ef4444;
-        }
-
-        [data-theme="light"] {
             --bg-primary: #fafafa;
             --bg-secondary: #ffffff;
             --bg-tertiary: #f5f5f5;
             --bg-hover: #eeeeee;
-            --text-primary: #171717;
-            --text-secondary: #525252;
-            --text-muted: #a3a3a3;
-            --accent: #1a1a1a;
-            --accent-hover: #333333;
-            --border: #e5e5e5;
-            --shadow: rgba(0,0,0,0.08);
-            --selection-bg: #171717;
-            --selection-text: #ffffff;
-            --glass: rgba(255, 255, 255, 0.85);
+            --text-primary: #1a1a1a;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --border: #e5e7eb;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --accent-light: #d1fae5;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        [data-theme="ocean"] {
-            --bg-primary: #0c1418;
-            --bg-secondary: #111e24;
-            --bg-tertiary: #162830;
-            --bg-hover: #1e363f;
-            --text-primary: #e0f2f1;
-            --text-secondary: #80cbc4;
-            --text-muted: #4a6b66;
-            --accent: #4dd0e1;
-            --accent-hover: #26c6da;
-            --border: #1e363f;
-            --shadow: rgba(0,0,0,0.5);
-            --selection-bg: #4dd0e1;
-            --selection-text: #0c1418;
-            --glass: rgba(17, 30, 36, 0.85);
+        /* ========== THEME: DARK ========== */
+        [data-theme="dark"] {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #242424;
+            --bg-hover: #2a2a2a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --accent: #10b981;
+            --accent-hover: #34d399;
+            --accent-light: #064e3b;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.4);
         }
 
-        [data-theme="ember"] {
-            --bg-primary: #140a08;
-            --bg-secondary: #1e1210;
-            --bg-tertiary: #281a16;
-            --bg-hover: #36241e;
-            --text-primary: #f5ebe8;
-            --text-secondary: #c4a99e;
-            --text-muted: #6b534d;
-            --accent: #ff8a65;
-            --accent-hover: #ff7043;
-            --border: #36241e;
-            --shadow: rgba(0,0,0,0.5);
-            --selection-bg: #ff8a65;
-            --selection-text: #140a08;
-            --glass: rgba(30, 18, 16, 0.85);
+        /* ========== THEME: MIDNIGHT BOOM ========== */
+        [data-theme="midnight"] {
+            --bg-primary: #0c0c1e;
+            --bg-secondary: #12122a;
+            --bg-tertiary: #1a1a3e;
+            --bg-hover: #222250;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e1e4b;
+            --accent: #818cf8;
+            --accent-hover: #a5b4fc;
+            --accent-light: #312e81;
+            --shadow: 0 1px 3px rgba(99,102,241,0.1);
+            --shadow-lg: 0 10px 40px rgba(99,102,241,0.15);
         }
 
-        [data-theme="sage"] {
-            --bg-primary: #0f1410;
-            --bg-secondary: #161f18;
-            --bg-tertiary: #1c281e;
-            --bg-hover: #26362a;
-            --text-primary: #e8f0e8;
-            --text-secondary: #a3b8a3;
-            --text-muted: #5a6b5a;
-            --accent: #a5d6a7;
-            --accent-hover: #81c784;
-            --border: #26362a;
-            --shadow: rgba(0,0,0,0.5);
-            --selection-bg: #a5d6a7;
-            --selection-text: #0f1410;
-            --glass: rgba(22, 31, 24, 0.85);
+        /* ========== THEME: FOREST BOOM ========== */
+        [data-theme="forest"] {
+            --bg-primary: #f0fdf4;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #dcfce7;
+            --bg-hover: #bbf7d0;
+            --text-primary: #14532d;
+            --text-secondary: #166534;
+            --text-muted: #15803d;
+            --border: #86efac;
+            --accent: #16a34a;
+            --accent-hover: #15803d;
+            --accent-light: #dcfce7;
+            --shadow: 0 1px 3px rgba(22,163,74,0.1);
+            --shadow-lg: 0 10px 40px rgba(22,163,74,0.12);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.3s ease;
+        /* ========== THEME: ROSE BOOM ========== */
+        [data-theme="rose"] {
+            --bg-primary: #fff1f2;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #ffe4e6;
+            --bg-hover: #fecdd3;
+            --text-primary: #881337;
+            --text-secondary: #9f1239;
+            --text-muted: #be123c;
+            --border: #fda4af;
+            --accent: #e11d48;
+            --accent-hover: #be123c;
+            --accent-light: #ffe4e6;
+            --shadow: 0 1px 3px rgba(225,29,72,0.1);
+            --shadow-lg: 0 10px 40px rgba(225,29,72,0.12);
         }
 
+        /* ========== THEME: AMBER BOOM ========== */
+        [data-theme="amber"] {
+            --bg-primary: #fffbeb;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #fef3c7;
+            --bg-hover: #fde68a;
+            --text-primary: #78350f;
+            --text-secondary: #92400e;
+            --text-muted: #b45309;
+            --border: #fcd34d;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --accent-light: #fef3c7;
+            --shadow: 0 1px 3px rgba(217,119,6,0.1);
+            --shadow-lg: 0 10px 40px rgba(217,119,6,0.12);
+        }
+
+        /* ========== THEME: SLATE BOOM ========== */
+        [data-theme="slate"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --bg-hover: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-light: #dbeafe;
+            --shadow: 0 1px 3px rgba(59,130,246,0.1);
+            --shadow-lg: 0 10px 40px rgba(59,130,246,0.12);
+        }
+
+        /* ========== GLOBAL RESET & SELECTION ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         ::selection {
-            background: var(--selection-bg);
-            color: var(--selection-text);
+            background: var(--accent);
+            color: #ffffff;
         }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--text-muted);
-            border-radius: 3px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--text-secondary);
-        }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
 
         body {
+            font-family: var(--font);
             background: var(--bg-primary);
             color: var(--text-primary);
             height: 100vh;
             overflow: hidden;
-            font-weight: 400;
-            letter-spacing: -0.01em;
+            transition: var(--transition);
+            -webkit-font-smoothing: antialiased;
         }
 
+        /* ========== APP LAYOUT ========== */
         .app {
             display: flex;
             height: 100vh;
             width: 100vw;
         }
 
-        /* Sidebar */
+        /* ========== SIDEBAR ========== */
         .sidebar {
             width: 300px;
             background: var(--bg-secondary);
             border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            position: relative;
+            transition: var(--transition);
             z-index: 10;
         }
 
         .sidebar-header {
-            padding: 24px 20px 16px;
+            padding: 20px;
             border-bottom: 1px solid var(--border);
         }
 
-        .logo {
+        .brand {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
-        .logo-icon {
-            width: 32px;
-            height: 32px;
+        .brand-icon {
+            width: 36px;
+            height: 36px;
             background: var(--accent);
-            border-radius: 8px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--selection-text);
+            color: white;
             font-weight: 700;
             font-size: 14px;
             flex-shrink: 0;
         }
 
-        .logo-text {
-            font-size: 16px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
+        .brand-text h1 {
+            font-size: 15px;
+            font-weight: 700;
             color: var(--text-primary);
+            letter-spacing: -0.3px;
         }
 
-        .logo-sub {
+        .brand-text span {
             font-size: 11px;
             color: var(--text-muted);
             font-weight: 500;
-            letter-spacing: 0.05em;
             text-transform: uppercase;
-            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .new-chat-btn {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .new-chat-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
         }
 
         .search-box {
+            padding: 0 20px 12px;
             position: relative;
         }
 
         .search-box input {
             width: 100%;
+            padding: 8px 12px 8px 32px;
             background: var(--bg-tertiary);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 14px 10px 36px;
-            color: var(--text-primary);
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
             font-size: 13px;
+            color: var(--text-primary);
             outline: none;
-            transition: all 0.2s;
+            transition: var(--transition);
         }
 
         .search-box input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(231, 200, 115, 0.1);
+            box-shadow: 0 0 0 3px var(--accent-light);
         }
 
         .search-box input::placeholder {
@@ -220,62 +264,38 @@
 
         .search-icon {
             position: absolute;
-            left: 12px;
+            left: 28px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .new-chat-btn {
-            margin: 16px 20px 0;
-            padding: 10px 16px;
-            background: var(--accent);
-            color: var(--selection-text);
-            border: none;
-            border-radius: 10px;
             font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s;
         }
 
-        .new-chat-btn:hover {
-            background: var(--accent-hover);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px var(--shadow);
+        .sidebar-section-title {
+            padding: 8px 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
         }
 
         .chats-list {
             flex: 1;
             overflow-y: auto;
-            padding: 12px 12px;
-            margin-top: 8px;
-        }
-
-        .section-title {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            padding: 8px 8px 4px;
-            margin-bottom: 4px;
+            padding: 0 12px;
         }
 
         .chat-item {
             padding: 10px 12px;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 10px;
             margin-bottom: 2px;
+            transition: var(--transition);
             position: relative;
-            overflow: hidden;
         }
 
         .chat-item:hover {
@@ -283,18 +303,12 @@
         }
 
         .chat-item.active {
-            background: var(--bg-hover);
+            background: var(--accent-light);
         }
 
-        .chat-item.active::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 8px;
-            bottom: 8px;
-            width: 3px;
-            background: var(--accent);
-            border-radius: 0 2px 2px 0;
+        .chat-item.active .chat-title {
+            color: var(--accent);
+            font-weight: 600;
         }
 
         .chat-icon {
@@ -308,6 +322,11 @@
             font-size: 12px;
             color: var(--text-secondary);
             flex-shrink: 0;
+        }
+
+        .chat-item.active .chat-icon {
+            background: var(--accent);
+            color: white;
         }
 
         .chat-info {
@@ -324,143 +343,142 @@
             text-overflow: ellipsis;
         }
 
-        .chat-meta {
+        .chat-time {
             font-size: 11px;
             color: var(--text-muted);
-            margin-top: 1px;
+            margin-top: 2px;
         }
 
-        .incognito-badge {
-            display: inline-flex;
-            align-items: center;
+        .chat-actions {
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
             gap: 4px;
-            background: var(--danger);
-            color: white;
-            font-size: 9px;
-            font-weight: 700;
-            padding: 2px 6px;
+        }
+
+        .chat-item:hover .chat-actions {
+            opacity: 1;
+        }
+
+        .chat-action-btn {
+            width: 24px;
+            height: 24px;
             border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-left: 6px;
-        }
-
-        .sidebar-footer {
-            padding: 16px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .theme-switcher {
-            display: flex;
-            gap: 6px;
-            justify-content: center;
-        }
-
-        .theme-dot {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: all 0.2s;
-            position: relative;
-        }
-
-        .theme-dot:hover {
-            transform: scale(1.15);
-        }
-
-        .theme-dot.active {
-            border-color: var(--text-primary);
-            box-shadow: 0 0 0 2px var(--bg-secondary), 0 0 0 4px var(--accent);
-        }
-
-        .theme-dot[data-theme="dark"] { background: #0a0a0a; }
-        .theme-dot[data-theme="light"] { background: #fafafa; border: 1px solid #e5e5e5; }
-        .theme-dot[data-theme="ocean"] { background: #0c1418; }
-        .theme-dot[data-theme="ember"] { background: #140a08; }
-        .theme-dot[data-theme="sage"] { background: #0f1410; }
-
-        .auth-buttons {
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            border: 1px solid var(--border);
+            border: none;
             background: transparent;
-            color: var(--text-secondary);
-            transition: all 0.2s;
-            text-align: center;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            transition: var(--transition);
         }
 
-        .btn:hover {
-            background: var(--bg-hover);
+        .chat-action-btn:hover {
+            background: var(--bg-tertiary);
             color: var(--text-primary);
         }
 
-        .btn-primary {
-            background: var(--accent);
-            color: var(--selection-text);
-            border-color: var(--accent);
+        .sidebar-footer {
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .btn-primary:hover {
-            background: var(--accent-hover);
-        }
-
-        .incognito-toggle {
+        .mode-toggle {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 8px 0;
-            font-size: 12px;
-            color: var(--text-secondary);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
+            transition: var(--transition);
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .mode-toggle:hover {
+            background: var(--bg-hover);
         }
 
         .toggle-switch {
             width: 36px;
             height: 20px;
-            background: var(--bg-tertiary);
+            background: var(--border);
             border-radius: 10px;
             position: relative;
-            transition: all 0.2s;
-            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .toggle-switch.active {
+            background: var(--accent);
         }
 
         .toggle-switch::after {
             content: '';
             position: absolute;
-            width: 14px;
-            height: 14px;
-            background: var(--text-secondary);
+            width: 16px;
+            height: 16px;
+            background: white;
             border-radius: 50%;
             top: 2px;
             left: 2px;
-            transition: all 0.2s;
+            transition: var(--transition);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
         }
 
-        .incognito-toggle.active .toggle-switch {
-            background: var(--danger);
-            border-color: var(--danger);
-        }
-
-        .incognito-toggle.active .toggle-switch::after {
+        .toggle-switch.active::after {
             left: 18px;
-            background: white;
         }
 
-        /* Main Chat Area */
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-section:hover {
+            background: var(--bg-hover);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .user-plan {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* ========== MAIN CHAT AREA ========== */
         .main {
             flex: 1;
             display: flex;
@@ -469,97 +487,159 @@
             position: relative;
         }
 
-        .chat-header {
-            padding: 16px 24px;
+        .main-header {
+            height: 60px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: var(--glass);
-            backdrop-filter: blur(12px);
-            position: sticky;
-            top: 0;
+            padding: 0 24px;
+            background: var(--bg-secondary);
             z-index: 5;
         }
 
-        .chat-header-info {
+        .header-left {
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
-        .chat-header-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            color: var(--selection-text);
-        }
-
-        .chat-header-text h2 {
+        .header-title {
             font-size: 15px;
             font-weight: 600;
             color: var(--text-primary);
         }
 
-        .chat-header-text p {
+        .header-subtitle {
             font-size: 12px;
-            color: var(--success);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .model-selector {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 8px;
+            padding: 6px 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
         }
 
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            background: var(--success);
-            border-radius: 50%;
-            animation: pulse 2s infinite;
+        .model-selector:hover {
+            border-color: var(--accent);
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+        .model-selector select {
+            background: transparent;
+            border: none;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            padding-right: 16px;
+        }
+
+        .model-badge {
+            font-size: 10px;
+            padding: 2px 6px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
         }
 
         .header-actions {
             display: flex;
+            align-items: center;
             gap: 8px;
         }
 
-        .icon-btn {
+        .header-btn {
             width: 36px;
             height: 36px;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             border: 1px solid var(--border);
-            background: transparent;
+            background: var(--bg-secondary);
             color: var(--text-secondary);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s;
-            font-size: 14px;
+            transition: var(--transition);
+            font-size: 15px;
         }
 
-        .icon-btn:hover {
+        .header-btn:hover {
             background: var(--bg-hover);
             color: var(--text-primary);
-            border-color: var(--text-muted);
+            border-color: var(--accent);
         }
 
-        .messages-container {
+        .theme-menu {
+            position: absolute;
+            top: 48px;
+            right: 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 8px;
+            min-width: 180px;
+            display: none;
+            z-index: 100;
+        }
+
+        .theme-menu.show {
+            display: block;
+        }
+
+        .theme-option {
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+
+        .theme-option:hover {
+            background: var(--bg-hover);
+        }
+
+        .theme-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+        }
+
+        .theme-dot.light { background: #fafafa; border-color: #e5e7eb; }
+        .theme-dot.dark { background: #0f0f0f; border-color: #27272a; }
+        .theme-dot.midnight { background: #0c0c1e; border-color: #818cf8; }
+        .theme-dot.forest { background: #f0fdf4; border-color: #16a34a; }
+        .theme-dot.rose { background: #fff1f2; border-color: #e11d48; }
+        .theme-dot.amber { background: #fffbeb; border-color: #d97706; }
+        .theme-dot.slate { background: #f8fafc; border-color: #3b82f6; }
+
+        /* ========== CHAT MESSAGES ========== */
+        .chat-container {
             flex: 1;
             overflow-y: auto;
             padding: 24px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 24px;
         }
 
         .welcome-screen {
@@ -575,140 +655,131 @@
         .welcome-icon {
             width: 64px;
             height: 64px;
-            border-radius: 16px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border);
+            background: var(--accent-light);
+            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 28px;
             color: var(--accent);
-            margin-bottom: 8px;
         }
 
         .welcome-title {
             font-size: 28px;
             font-weight: 700;
-            letter-spacing: -0.03em;
             color: var(--text-primary);
+            letter-spacing: -0.5px;
         }
 
         .welcome-subtitle {
             font-size: 15px;
             color: var(--text-secondary);
-            max-width: 400px;
+            max-width: 500px;
             line-height: 1.6;
         }
 
-        .suggestions {
+        .suggestion-chips {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
             gap: 8px;
-            margin-top: 16px;
-            width: 100%;
-            max-width: 480px;
+            justify-content: center;
+            max-width: 600px;
         }
 
-        .suggestion-btn {
-            padding: 14px 18px;
+        .chip {
+            padding: 8px 16px;
             background: var(--bg-secondary);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            color: var(--text-primary);
+            border-radius: 100px;
             font-size: 13px;
+            color: var(--text-secondary);
             cursor: pointer;
-            text-align: left;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            transition: var(--transition);
+            font-family: var(--font);
         }
 
-        .suggestion-btn:hover {
-            background: var(--bg-hover);
+        .chip:hover {
             border-color: var(--accent);
-            transform: translateX(4px);
-        }
-
-        .suggestion-btn span:last-child {
-            color: var(--text-muted);
-            font-size: 16px;
+            color: var(--accent);
+            background: var(--accent-light);
         }
 
         .message {
             display: flex;
-            gap: 12px;
-            max-width: 80%;
-            animation: messageIn 0.3s ease;
+            gap: 16px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease;
         }
 
-        @keyframes messageIn {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .message.user {
-            align-self: flex-end;
-            flex-direction: row-reverse;
-        }
-
         .message-avatar {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
-            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 14px;
             flex-shrink: 0;
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
-        .message.user .message-avatar {
+        .message-avatar.user {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .message-avatar.bot {
             background: var(--accent);
-            color: var(--selection-text);
-            border-color: var(--accent);
+            color: white;
         }
 
         .message-content {
+            flex: 1;
+            padding: 14px 18px;
             background: var(--bg-secondary);
             border: 1px solid var(--border);
-            padding: 14px 18px;
-            border-radius: 14px;
-            border-top-left-radius: 4px;
+            border-radius: var(--radius);
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.7;
             color: var(--text-primary);
-            position: relative;
+            box-shadow: var(--shadow);
         }
 
         .message.user .message-content {
             background: var(--accent);
-            color: var(--selection-text);
+            color: white;
             border-color: var(--accent);
-            border-top-left-radius: 14px;
-            border-top-right-radius: 4px;
+        }
+
+        .message.user .message-content ::selection {
+            background: rgba(255,255,255,0.3);
+            color: white;
         }
 
         .message-time {
             font-size: 11px;
             color: var(--text-muted);
             margin-top: 6px;
-            text-align: right;
+            font-weight: 500;
         }
 
         .message.user .message-time {
-            color: rgba(0,0,0,0.4);
+            color: rgba(255,255,255,0.7);
         }
 
         .typing-indicator {
             display: flex;
             gap: 4px;
-            padding: 18px 16px;
-            align-items: center;
+            padding: 4px 0;
         }
 
         .typing-dot {
@@ -727,60 +798,91 @@
             30% { transform: translateY(-4px); }
         }
 
+        /* ========== INPUT AREA ========== */
         .input-area {
-            padding: 16px 24px 24px;
-            background: var(--glass);
-            backdrop-filter: blur(12px);
+            padding: 20px 24px 24px;
+            background: var(--bg-primary);
             border-top: 1px solid var(--border);
         }
 
         .input-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .input-box {
             display: flex;
-            gap: 12px;
             align-items: flex-end;
+            gap: 12px;
             background: var(--bg-secondary);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: var(--radius);
             padding: 12px 16px;
-            transition: all 0.2s;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
         }
 
-        .input-wrapper:focus-within {
+        .input-box:focus-within {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(231, 200, 115, 0.1);
+            box-shadow: 0 0 0 3px var(--accent-light), var(--shadow);
         }
 
-        .input-wrapper textarea {
+        .input-box textarea {
             flex: 1;
-            background: transparent;
             border: none;
-            outline: none;
-            color: var(--text-primary);
+            background: transparent;
+            font-family: var(--font);
             font-size: 14px;
+            color: var(--text-primary);
+            outline: none;
             resize: none;
             max-height: 120px;
-            min-height: 20px;
             line-height: 1.5;
-            font-family: inherit;
         }
 
-        .input-wrapper textarea::placeholder {
+        .input-box textarea::placeholder {
             color: var(--text-muted);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .input-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .input-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
         }
 
         .send-btn {
             width: 32px;
             height: 32px;
             border-radius: 8px;
-            background: var(--accent);
-            color: var(--selection-text);
             border: none;
+            background: var(--accent);
+            color: white;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s;
-            flex-shrink: 0;
+            transition: var(--transition);
             font-size: 14px;
         }
 
@@ -795,47 +897,58 @@
             transform: none;
         }
 
-        .input-hint {
-            text-align: center;
-            font-size: 11px;
-            color: var(--text-muted);
+        .input-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-top: 8px;
+            padding: 0 4px;
         }
 
-        /* Modals */
+        .input-footer-text {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .input-footer-text.incognito {
+            color: var(--accent);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ========== MODALS ========== */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0,0,0,0.5);
             backdrop-filter: blur(4px);
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
-            z-index: 100;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
+            z-index: 1000;
+            animation: fadeIn 0.2s ease;
         }
 
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: all;
+        .modal-overlay.show {
+            display: flex;
         }
 
         .modal {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            width: 90%;
+            border-radius: var(--radius);
+            width: 100%;
             max-width: 420px;
             padding: 32px;
-            transform: scale(0.95) translateY(10px);
-            transition: transform 0.3s;
-            box-shadow: 0 20px 60px var(--shadow);
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
         }
 
-        .modal-overlay.active .modal {
-            transform: scale(1) translateY(0);
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .modal-header {
@@ -843,14 +956,15 @@
             margin-bottom: 24px;
         }
 
-        .modal-header h3 {
-            font-size: 20px;
+        .modal-header h2 {
+            font-size: 22px;
             font-weight: 700;
-            margin-bottom: 6px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
         }
 
         .modal-header p {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-secondary);
         }
 
@@ -860,49 +974,50 @@
 
         .form-group label {
             display: block;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
-            color: var(--text-secondary);
+            color: var(--text-primary);
             margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
         }
 
         .form-group input {
             width: 100%;
+            padding: 10px 14px;
             background: var(--bg-tertiary);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px 14px;
-            color: var(--text-primary);
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
             font-size: 14px;
+            color: var(--text-primary);
             outline: none;
-            transition: all 0.2s;
+            transition: var(--transition);
         }
 
         .form-group input:focus {
             border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
         }
 
         .form-group input::placeholder {
             color: var(--text-muted);
         }
 
-        .modal-btn {
+        .submit-btn {
             width: 100%;
             padding: 12px;
             background: var(--accent);
-            color: var(--selection-text);
+            color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: var(--transition);
             margin-top: 8px;
         }
 
-        .modal-btn:hover {
+        .submit-btn:hover {
             background: var(--accent-hover);
         }
 
@@ -915,468 +1030,429 @@
 
         .modal-footer a {
             color: var(--accent);
-            text-decoration: none;
             font-weight: 600;
             cursor: pointer;
+            text-decoration: none;
         }
 
         .modal-footer a:hover {
             text-decoration: underline;
         }
 
-        .close-modal {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg-tertiary);
             border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            gap: 10px;
+            transition: var(--transition);
+            margin-bottom: 8px;
         }
 
-        .close-modal:hover {
+        .social-btn:hover {
             background: var(--bg-hover);
-            color: var(--text-primary);
+            border-color: var(--accent);
         }
 
-        .modal {
-            position: relative;
-        }
-
-        /* Toast */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-primary);
-            box-shadow: 0 10px 40px var(--shadow);
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.3s;
-            z-index: 200;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        /* Incognito blur */
-        .incognito-active .message-content,
-        .incognito-active .chat-title,
-        .incognito-active .welcome-title,
-        .incognito-active .welcome-subtitle {
-            filter: blur(4px);
-            user-select: none;
-        }
-
-        .incognito-active .message:hover .message-content,
-        .incognito-active .chat-item:hover .chat-title,
-        .incognito-active .welcome-screen:hover .welcome-title,
-        .incognito-active .welcome-screen:hover .welcome-subtitle {
-            filter: blur(0);
-            transition: filter 0.3s;
-        }
-
-        /* Responsive */
+        /* ========== RESPONSIVE ========== */
         @media (max-width: 768px) {
             .sidebar {
-                position: absolute;
+                position: fixed;
                 left: -300px;
-                height: 100%;
-                transition: left 0.3s;
+                height: 100vh;
             }
+            
             .sidebar.open {
                 left: 0;
             }
-            .menu-toggle {
-                display: flex !important;
+            
+            .main-header {
+                padding: 0 16px;
+            }
+            
+            .chat-container {
+                padding: 16px;
+            }
+            
+            .input-area {
+                padding: 12px 16px 16px;
             }
         }
 
-        .menu-toggle {
-            display: none;
-            margin-right: 8px;
-        }
-
-        /* Empty state */
-        .empty-state {
-            text-align: center;
-            padding: 40px;
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        /* Divider */
-        .divider {
-            height: 1px;
-            background: var(--border);
-            margin: 8px 12px;
-        }
-
-        /* User profile in sidebar */
-        .user-profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .user-profile:hover {
-            background: var(--bg-hover);
-        }
-
-        .user-avatar {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--selection-text);
-        }
-
-        .user-name {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-primary);
-        }
-
-        .user-email {
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
+        /* ========== UTILITIES ========== */
         .hidden { display: none !important; }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Markdown-like styling in messages */
+        .message-content strong { font-weight: 600; }
+        .message-content em { font-style: italic; }
+        .message-content code {
+            font-family: var(--font-mono);
+            background: var(--bg-tertiary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .message.user .message-content code {
+            background: rgba(255,255,255,0.2);
+        }
     </style>
 </head>
-<body data-theme="dark">
-    <div class="app" id="app">
-        <!-- Sidebar -->
+<body data-theme="light">
+    <div class="app">
+        <!-- SIDEBAR -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <div class="logo">
-                    <div class="logo-icon">CA</div>
-                    <div>
-                        <div class="logo-text">Real Estate Advisor</div>
-                        <div class="logo-sub">California Properties</div>
+                <div class="brand">
+                    <div class="brand-icon">H</div>
+                    <div class="brand-text">
+                        <h1>Dr. Homeo</h1>
+                        <span>AI Consultant</span>
                     </div>
                 </div>
-                <div class="search-box">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" id="searchChats" placeholder="Search conversations...">
-                </div>
                 <button class="new-chat-btn" onclick="newChat()">
-                    <span>+</span>
-                    <span>New Chat</span>
+                    <span>+</span> New Consultation
                 </button>
             </div>
 
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="chatSearch" placeholder="Search consultations..." oninput="searchChats()">
+            </div>
+
+            <div class="sidebar-section-title">Recent Consultations</div>
             <div class="chats-list" id="chatsList">
-                <div class="section-title">Recent Conversations</div>
-                <div id="recentChats"></div>
-                <div class="divider"></div>
-                <div class="section-title">Yesterday</div>
-                <div id="olderChats"></div>
+                <!-- Chats injected by JS -->
             </div>
 
             <div class="sidebar-footer">
-                <div class="incognito-toggle" id="incognitoToggle" onclick="toggleIncognito()">
-                    <span style="display:flex;align-items:center;gap:6px;">
-                        <span>🕵️</span>
-                        <span>Incognito Mode</span>
-                    </span>
-                    <div class="toggle-switch"></div>
+                <div class="mode-toggle" onclick="toggleIncognito()">
+                    <span>🕵️ Incognito Mode</span>
+                    <div class="toggle-switch" id="incognitoToggle"></div>
                 </div>
-
-                <div class="theme-switcher">
-                    <div class="theme-dot active" data-theme="dark" onclick="setTheme('dark')" title="Midnight"></div>
-                    <div class="theme-dot" data-theme="light" onclick="setTheme('light')" title="Pure"></div>
-                    <div class="theme-dot" data-theme="ocean" onclick="setTheme('ocean')" title="Ocean"></div>
-                    <div class="theme-dot" data-theme="ember" onclick="setTheme('ember')" title="Ember"></div>
-                    <div class="theme-dot" data-theme="sage" onclick="setTheme('sage')" title="Sage"></div>
-                </div>
-
-                <div id="authSection">
-                    <div class="auth-buttons">
-                        <button class="btn" onclick="showModal('signin')">Sign In</button>
-                        <button class="btn btn-primary" onclick="showModal('signup')">Sign Up</button>
-                    </div>
-                </div>
-
-                <div id="userSection" class="hidden">
-                    <div class="user-profile" onclick="logout()">
-                        <div class="user-avatar" id="userAvatar">U</div>
-                        <div style="flex:1;min-width:0">
-                            <div class="user-name" id="userName">User</div>
-                            <div class="user-email" id="userEmail">user@email.com</div>
-                        </div>
-                        <span style="color:var(--text-muted);font-size:11px;">↪</span>
+                <div class="user-section" onclick="openAuth()">
+                    <div class="user-avatar" id="userAvatar">G</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Guest User</div>
+                        <div class="user-plan" id="userPlan">Free Plan</div>
                     </div>
                 </div>
             </div>
         </aside>
 
-        <!-- Main Chat -->
+        <!-- MAIN CHAT -->
         <main class="main">
-            <div class="chat-header">
-                <div class="chat-header-info">
-                    <button class="icon-btn menu-toggle" onclick="toggleSidebar()">☰</button>
-                    <div class="chat-header-avatar">🏠</div>
-                    <div class="chat-header-text">
-                        <h2>CA Real Estate Advisor</h2>
-                        <p><span class="status-dot"></span> Online — Ready to help</p>
-                    </div>
-                </div>
-                <div class="header-actions">
-                    <button class="icon-btn" onclick="clearChat()" title="Clear chat">🗑</button>
-                    <button class="icon-btn" onclick="showToast('Settings coming soon')" title="Settings">⚙</button>
-                </div>
-            </div>
-
-            <div class="messages-container" id="messagesContainer">
-                <div class="welcome-screen" id="welcomeScreen">
+            <header class="main-header">
+                <div class="header-left">
+                    <div class="status-dot"></div>
                     <div>
-                        <div class="welcome-icon">🏡</div>
-                        <div class="welcome-title">California Real Estate</div>
-                        <div class="welcome-subtitle">Your personal AI advisor for California properties, market trends, investment analysis, and home buying guidance.</div>
-                    </div>
-                    <div class="suggestions">
-                        <button class="suggestion-btn" onclick="sendSuggestion('What are the best neighborhoods in Beverly Hills?')">
-                            <span>Best neighborhoods in Beverly Hills</span>
-                            <span>→</span>
-                        </button>
-                        <button class="suggestion-btn" onclick="sendSuggestion('Current market trends in San Francisco 2026')">
-                            <span>SF market trends 2026</span>
-                            <span>→</span>
-                        </button>
-                        <button class="suggestion-btn" onclick="sendSuggestion('Investment opportunities in San Diego')">
-                            <span>San Diego investment opportunities</span>
-                            <span>→</span>
-                        </button>
-                        <button class="suggestion-btn" onclick="sendSuggestion('First-time buyer guide for California')">
-                            <span>First-time buyer guide</span>
-                            <span>→</span>
-                        </button>
+                        <div class="header-title" id="chatTitle">New Consultation</div>
+                        <div class="header-subtitle" id="chatSubtitle">Dr. Homeo AI • Ready to help</div>
                     </div>
                 </div>
-                <div id="messagesList"></div>
-                <div id="typingIndicator" class="hidden">
-                    <div class="message">
-                        <div class="message-avatar">🤖</div>
-                        <div class="message-content">
-                            <div class="typing-indicator">
-                                <div class="typing-dot"></div>
-                                <div class="typing-dot"></div>
-                                <div class="typing-dot"></div>
+
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="model-selector">
+                        <span class="model-badge" id="modelBadge">PRO</span>
+                        <select id="modelSelect" onchange="changeModel()">
+                            <option value="homeo-gpt">🏥 Dr. Homeo GPT</option>
+                            <option value="homeo-pro">⚡ Dr. Homeo Pro</option>
+                            <option value="homeo-ultra">🧠 Dr. Homeo Ultra</option>
+                            <option value="materia-medica">📚 Materia Medica AI</option>
+                            <option value="repertory">🔍 Repertory AI</option>
+                            <option value="clinical">🩺 Clinical Assistant</option>
+                        </select>
+                    </div>
+
+                    <div class="header-actions">
+                        <button class="header-btn" onclick="toggleThemeMenu()" title="Themes">🎨</button>
+                        <div class="theme-menu" id="themeMenu">
+                            <div class="theme-option" onclick="setTheme('light')">
+                                <div class="theme-dot light"></div> Light
+                            </div>
+                            <div class="theme-option" onclick="setTheme('dark')">
+                                <div class="theme-dot dark"></div> Dark
+                            </div>
+                            <div class="theme-option" onclick="setTheme('midnight')">
+                                <div class="theme-dot midnight"></div> Midnight
+                            </div>
+                            <div class="theme-option" onclick="setTheme('forest')">
+                                <div class="theme-dot forest"></div> Forest
+                            </div>
+                            <div class="theme-option" onclick="setTheme('rose')">
+                                <div class="theme-dot rose"></div> Rose
+                            </div>
+                            <div class="theme-option" onclick="setTheme('amber')">
+                                <div class="theme-dot amber"></div> Amber
+                            </div>
+                            <div class="theme-option" onclick="setTheme('slate')">
+                                <div class="theme-dot slate"></div> Slate
                             </div>
                         </div>
+                        <button class="header-btn" onclick="exportChat()" title="Export">📥</button>
+                        <button class="header-btn" onclick="shareChat()" title="Share">🔗</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">🏥</div>
+                    <h2 class="welcome-title">Welcome to Dr. Homeo</h2>
+                    <p class="welcome-subtitle">
+                        Your AI-powered homeopathic consultant. Describe your symptoms, 
+                        and I'll help you find the right remedy using classical homeopathy principles.
+                    </p>
+                    <div class="suggestion-chips">
+                        <button class="chip" onclick="sendSuggestion('I have chronic headaches with sensitivity to light')">Chronic headaches</button>
+                        <button class="chip" onclick="sendSuggestion('My child has anxiety before exams')">Child anxiety</button>
+                        <button class="chip" onclick="sendSuggestion('I suffer from insomnia and restless mind')">Insomnia</button>
+                        <button class="chip" onclick="sendSuggestion('Digestive issues after eating fatty food')">Digestive issues</button>
+                        <button class="chip" onclick="sendSuggestion('Skin eczema that worsens in winter')">Skin eczema</button>
+                        <button class="chip" onclick="sendSuggestion('Joint pain that improves with movement')">Joint pain</button>
                     </div>
                 </div>
             </div>
 
             <div class="input-area">
                 <div class="input-wrapper">
-                    <textarea id="messageInput" placeholder="Ask about California real estate..." rows="1" onkeydown="handleKeydown(event)"></textarea>
-                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+                    <div class="input-box">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Describe your symptoms in detail..." 
+                            rows="1"
+                            onkeydown="handleKeydown(event)"
+                            oninput="autoResize(this)"
+                        ></textarea>
+                        <div class="input-actions">
+                            <button class="input-btn" title="Attach file">📎</button>
+                            <button class="input-btn" title="Voice input">🎤</button>
+                            <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">➤</button>
+                        </div>
+                    </div>
+                    <div class="input-footer">
+                        <span class="input-footer-text" id="inputFooter">Dr. Homeo can make mistakes. Consult a real doctor for serious conditions.</span>
+                        <span class="input-footer-text incognito hidden" id="incognitoBadge">🕵️ Incognito — Chat won't be saved</span>
+                    </div>
                 </div>
-                <div class="input-hint">Press Enter to send • Shift + Enter for new line</div>
             </div>
         </main>
     </div>
 
-    <!-- Auth Modal -->
+    <!-- AUTH MODAL -->
     <div class="modal-overlay" id="authModal">
         <div class="modal">
-            <button class="close-modal" onclick="closeModal()">×</button>
             <div class="modal-header">
-                <h3 id="modalTitle">Welcome Back</h3>
-                <p id="modalSubtitle">Sign in to access your chat history</p>
+                <h2 id="authTitle">Welcome Back</h2>
+                <p id="authSubtitle">Sign in to access your consultation history</p>
             </div>
-            <form onsubmit="handleAuth(event)">
-                <div class="form-group" id="nameField" style="display:none">
+            
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group" id="nameGroup" style="display: none;">
                     <label>Full Name</label>
-                    <input type="text" id="nameInput" placeholder="John Doe">
+                    <input type="text" id="authName" placeholder="Dr. John Doe">
                 </div>
                 <div class="form-group">
                     <label>Email Address</label>
-                    <input type="email" id="emailInput" placeholder="you@example.com" required>
+                    <input type="email" id="authEmail" placeholder="doctor@example.com" required>
                 </div>
                 <div class="form-group">
                     <label>Password</label>
-                    <input type="password" id="passwordInput" placeholder="••••••••" required>
+                    <input type="password" id="authPassword" placeholder="••••••••" required>
                 </div>
-                <button type="submit" class="modal-btn" id="modalBtn">Sign In</button>
+                <button type="submit" class="submit-btn" id="authSubmit">Sign In</button>
             </form>
+
+            <div class="divider">or continue with</div>
+            
+            <button class="social-btn" onclick="socialAuth('google')">
+                <span>🔍</span> Continue with Google
+            </button>
+            <button class="social-btn" onclick="socialAuth('apple')">
+                <span>🍎</span> Continue with Apple
+            </button>
+
             <div class="modal-footer">
-                <span id="modalFooterText">Don't have an account?</span>
-                <a onclick="toggleAuthMode()" id="modalToggle">Sign Up</a>
+                <span id="authToggleText">Don't have an account?</span>
+                <a onclick="toggleAuthMode()" id="authToggleLink">Sign Up</a>
             </div>
+            
+            <button class="header-btn" style="position: absolute; top: 16px; right: 16px; border: none;" onclick="closeAuth()">✕</button>
         </div>
     </div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast"></div>
-
     <script>
-        // State
-        let currentTheme = 'dark';
+        // ========== STATE ==========
+        let currentTheme = 'light';
         let isIncognito = false;
-        let isSignedIn = false;
+        let isAuthMode = 'signin'; // 'signin' or 'signup'
         let currentChatId = null;
-        let chats = [];
-        let authMode = 'signin';
-
-        // Demo data
-        const demoChats = [
-            { id: 1, title: 'Beverly Hills Investment', date: '2 min ago', messages: [], incognito: false },
-            { id: 2, title: 'SF Market Analysis', date: '1 hour ago', messages: [], incognito: false },
-            { id: 3, title: 'San Diego Condos', date: '3 hours ago', messages: [], incognito: false },
-            { id: 4, title: 'Malibu Beachfront', date: 'Yesterday', messages: [], incognito: false },
-            { id: 5, title: 'Palo Alto Tech Homes', date: 'Yesterday', messages: [], incognito: false },
-            { id: 6, title: 'LA Downtown Lofts', date: '2 days ago', messages: [], incognito: false }
+        let currentModel = 'homeo-gpt';
+        let user = null;
+        
+        const chats = [
+            { id: 1, title: 'Headache & Migraine', time: '2 min ago', messages: [] },
+            { id: 2, title: 'Child Fever Remedy', time: '1 hour ago', messages: [] },
+            { id: 3, title: 'Skin Allergy Consult', time: '3 hours ago', messages: [] },
+            { id: 4, title: 'Sleep Disorder', time: 'Yesterday', messages: [] },
+            { id: 5, title: 'Joint Pain Analysis', time: '2 days ago', messages: [] },
         ];
 
-        // Responses
-        const responses = {
-            'beverly hills': 'Beverly Hills remains one of the most prestigious markets in CA. Current median home price is $3.2M. The Golden Triangle and Trousdale Estates offer the best appreciation potential. Would you like specific listings?',
-            'san francisco': 'SF market is stabilizing in 2026. Mission Bay and SOMA are seeing strong tech buyer interest. Median condo price: $1.4M. Single family: $1.9M. I can send recent comps.',
-            'san diego': 'San Diego offers excellent ROI for investors. La Jolla and Del Mar are premium, but consider emerging areas like North Park for better cash flow. Average cap rate: 5.2%.',
-            'investment': 'For CA real estate investment in 2026, I recommend: 1) Sacramento (growth market), 2) Riverside County (affordability), 3) Orange County (stability). Each offers different risk/reward profiles.',
-            'first time': 'As a first-time buyer in CA: 1) Get pre-approved first, 2) Budget for 20% down + closing costs, 3) Consider FHA loans for lower down payments, 4) Look at emerging neighborhoods for better value.',
-            'default': 'That\'s a great question about California real estate. I can help you with market analysis, property valuations, neighborhood insights, investment strategies, and mortgage guidance. Could you provide more details?'
+        const models = {
+            'homeo-gpt': { name: 'Dr. Homeo GPT', badge: 'FREE', desc: 'General homeopathic consultation' },
+            'homeo-pro': { name: 'Dr. Homeo Pro', badge: 'PRO', desc: 'Advanced remedy analysis' },
+            'homeo-ultra': { name: 'Dr. Homeo Ultra', badge: 'ULTRA', desc: 'Deep constitutional prescribing' },
+            'materia-medica': { name: 'Materia Medica AI', badge: 'PRO', desc: 'Materia medica reference' },
+            'repertory': { name: 'Repertory AI', badge: 'PRO', desc: 'Symptom repertorization' },
+            'clinical': { name: 'Clinical Assistant', badge: 'ULTRA', desc: 'Clinical case management' }
         };
 
-        // Init
+        const botResponses = {
+            'headache': 'Based on your symptoms, I recommend considering **Natrum Muriaticum 30C** if your headaches are triggered by sun exposure and worsen with noise. Alternatively, **Nux Vomica** may help if the headache is associated with digestive issues and irritability. Please consult a qualified homeopath for constitutional prescribing.',
+            'anxiety': 'For anxiety symptoms, **Argentum Nitricum** is often indicated when there is anticipatory anxiety with trembling. **Gelsemium** may be more suitable if the anxiety is accompanied by weakness and dizziness. Would you like me to analyze more specific symptoms?',
+            'insomnia': 'For insomnia with a restless mind, **Coffea Cruda** is highly effective. If your sleeplessness is due to grief or emotional upset, **Ignatia Amara** would be more appropriate. **Nux Vomica** helps when sleep is disturbed by overindulgence in stimulants.',
+            'digestive': 'Digestive issues after fatty food strongly suggest **Pulsatilla** or **China Officinalis**. If there is burning pain and relief from cold drinks, **Phosphorus** may be indicated. Could you describe the exact nature of your discomfort?',
+            'skin': 'Winter-worsening eczema often responds well to **Petroleum** or **Graphites**. If the skin is dry, cracked, and bleeding, **Graphites 30C** is strongly indicated. For moist, oozing eruptions, consider **Mezereum**.',
+            'joint': 'Joint pain that improves with movement is the keynote of **Rhus Toxicodendron**. If the pain worsens with initial movement but improves with continued motion, this is your remedy. **Bryonia** is the opposite — pain worsens with any motion.',
+            'default': 'Thank you for sharing your symptoms. In classical homeopathy, we look at the totality of symptoms including mental, emotional, and physical aspects. Could you provide more details about:\n\n• When did this start?\n• What makes it better or worse?\n• Any associated emotional state?\n• Time of day when symptoms are strongest?\n\nThis will help me narrow down the most similimum remedy for you.'
+        };
+
+        // ========== INIT ==========
         document.addEventListener('DOMContentLoaded', () => {
-            loadChats();
             renderChats();
-            setupTextarea();
+            loadTheme();
             
-            // Check local storage for theme
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme) setTheme(savedTheme);
+            // Close theme menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.header-btn') && !e.target.closest('.theme-menu')) {
+                    document.getElementById('themeMenu').classList.remove('show');
+                }
+            });
         });
 
-        function loadChats() {
-            const saved = localStorage.getItem('chats');
-            if (saved && !isIncognito) {
-                chats = JSON.parse(saved);
-            } else {
-                chats = [...demoChats];
-            }
+        // ========== THEME SYSTEM ==========
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.body.setAttribute('data-theme', theme);
+            localStorage.setItem('drhomeo-theme', theme);
+            document.getElementById('themeMenu').classList.remove('show');
         }
 
-        function saveChats() {
-            if (!isIncognito) {
-                localStorage.setItem('chats', JSON.stringify(chats));
-            }
+        function loadTheme() {
+            const saved = localStorage.getItem('drhomeo-theme') || 'light';
+            setTheme(saved);
         }
 
+        function toggleThemeMenu() {
+            document.getElementById('themeMenu').classList.toggle('show');
+        }
+
+        // ========== CHAT SYSTEM ==========
         function renderChats() {
-            const recent = document.getElementById('recentChats');
-            const older = document.getElementById('olderChats');
-            const search = document.getElementById('searchChats').value.toLowerCase();
-            
-            recent.innerHTML = '';
-            older.innerHTML = '';
-
+            const list = document.getElementById('chatsList');
+            const search = document.getElementById('chatSearch').value.toLowerCase();
             const filtered = chats.filter(c => c.title.toLowerCase().includes(search));
-
-            filtered.forEach((chat, idx) => {
-                const el = document.createElement('div');
-                el.className = `chat-item ${chat.id === currentChatId ? 'active' : ''}`;
-                el.onclick = () => loadChat(chat.id);
-                el.innerHTML = `
+            
+            list.innerHTML = filtered.map(chat => `
+                <div class="chat-item ${chat.id === currentChatId ? 'active' : ''}" onclick="loadChat(${chat.id})">
                     <div class="chat-icon">💬</div>
                     <div class="chat-info">
-                        <div class="chat-title">
-                            ${chat.title}
-                            ${chat.incognito ? '<span class="incognito-badge">🔒 Private</span>' : ''}
-                        </div>
-                        <div class="chat-meta">${chat.date}</div>
+                        <div class="chat-title">${chat.title}</div>
+                        <div class="chat-time">${chat.time}</div>
                     </div>
-                `;
-                if (idx < 3) recent.appendChild(el);
-                else older.appendChild(el);
-            });
+                    <div class="chat-actions">
+                        <button class="chat-action-btn" onclick="event.stopPropagation(); deleteChat(${chat.id})" title="Delete">🗑</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchChats() {
+            renderChats();
         }
 
         function newChat() {
-            const id = Date.now();
-            const chat = {
-                id,
-                title: 'New Conversation',
-                date: 'Just now',
-                messages: [],
-                incognito: isIncognito
-            };
-            chats.unshift(chat);
-            if (!isIncognito) saveChats();
-            currentChatId = id;
+            currentChatId = null;
+            document.getElementById('chatTitle').textContent = 'New Consultation';
+            document.getElementById('chatSubtitle').textContent = 'Dr. Homeo AI • Ready to help';
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+            document.getElementById('chatContainer').querySelectorAll('.message').forEach(m => m.remove());
             renderChats();
-            clearMessages();
-            showToast(isIncognito ? 'Private chat started' : 'New chat started');
         }
 
         function loadChat(id) {
             currentChatId = id;
             const chat = chats.find(c => c.id === id);
-            renderChats();
-            
-            const welcome = document.getElementById('welcomeScreen');
-            const messages = document.getElementById('messagesList');
-            
-            if (chat && chat.messages.length > 0) {
-                welcome.classList.add('hidden');
-                messages.innerHTML = '';
-                chat.messages.forEach(m => appendMessage(m.role, m.content, m.time, false));
-            } else {
-                clearMessages();
-            }
-        }
-
-        function clearMessages() {
-            document.getElementById('welcomeScreen').classList.remove('hidden');
-            document.getElementById('messagesList').innerHTML = '';
-        }
-
-        function clearChat() {
-            if (!currentChatId) {
-                showToast('No active chat to clear');
-                return;
-            }
-            const chat = chats.find(c => c.id === currentChatId);
             if (chat) {
-                chat.messages = [];
-                saveChats();
-                clearMessages();
-                showToast('Chat cleared');
+                document.getElementById('chatTitle').textContent = chat.title;
+                document.getElementById('chatSubtitle').textContent = 'Previous consultation • ' + chat.time;
+                document.getElementById('welcomeScreen').classList.add('hidden');
+                // In real app, load messages here
+            }
+            renderChats();
+        }
+
+        function deleteChat(id) {
+            if (confirm('Delete this consultation?')) {
+                const idx = chats.findIndex(c => c.id === id);
+                if (idx > -1) chats.splice(idx, 1);
+                if (currentChatId === id) newChat();
+                renderChats();
             }
         }
 
+        // ========== MESSAGING ==========
         function sendSuggestion(text) {
             document.getElementById('messageInput').value = text;
             sendMessage();
@@ -1387,70 +1463,100 @@
             const text = input.value.trim();
             if (!text) return;
 
-            if (!currentChatId) newChat();
+            // Hide welcome screen
+            document.getElementById('welcomeScreen').classList.add('hidden');
 
             // Add user message
-            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            addMessageToChat('user', text, time);
-            appendMessage('user', text, time);
-
-            // Clear input
+            addMessage(text, 'user');
             input.value = '';
             input.style.height = 'auto';
 
             // Show typing
-            document.getElementById('welcomeScreen').classList.add('hidden');
-            const typing = document.getElementById('typingIndicator');
-            typing.classList.remove('hidden');
+            showTyping();
 
             // Generate response
             setTimeout(() => {
-                typing.classList.add('hidden');
+                removeTyping();
                 const response = generateResponse(text);
-                const respTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                addMessageToChat('assistant', response, respTime);
-                appendMessage('assistant', response, respTime);
+                addMessage(response, 'bot');
+                
+                // Save to chat if not incognito
+                if (!isIncognito && !currentChatId) {
+                    const newChat = {
+                        id: Date.now(),
+                        title: text.slice(0, 30) + '...',
+                        time: 'Just now',
+                        messages: []
+                    };
+                    chats.unshift(newChat);
+                    currentChatId = newChat.id;
+                    renderChats();
+                }
             }, 1500 + Math.random() * 1000);
         }
 
-        function addMessageToChat(role, content, time) {
-            const chat = chats.find(c => c.id === currentChatId);
-            if (chat) {
-                chat.messages.push({ role, content, time });
-                if (chat.messages.length === 1) {
-                    chat.title = content.substring(0, 30) + (content.length > 30 ? '...' : '');
-                }
-                saveChats();
-                renderChats();
-            }
-        }
-
-        function appendMessage(role, content, time, animate = true) {
-            const container = document.getElementById('messagesList');
+        function addMessage(text, sender) {
+            const container = document.getElementById('chatContainer');
             const msg = document.createElement('div');
-            msg.className = `message ${role} ${animate ? '' : ''}`;
+            msg.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' ? 
+                '<div class="message-avatar user">U</div>' : 
+                '<div class="message-avatar bot">H</div>';
+            
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
             msg.innerHTML = `
-                <div class="message-avatar">${role === 'user' ? '👤' : '🤖'}</div>
+                ${avatar}
                 <div>
-                    <div class="message-content">${content}</div>
+                    <div class="message-content">${formatMessage(text)}</div>
                     <div class="message-time">${time}</div>
                 </div>
             `;
+            
             container.appendChild(msg);
-            scrollToBottom();
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function formatMessage(text) {
+            // Simple markdown-like formatting
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/`(.*?)`/g, '<code>$1</code>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function showTyping() {
+            const container = document.getElementById('chatContainer');
+            const typing = document.createElement('div');
+            typing.className = 'message bot';
+            typing.id = 'typingIndicator';
+            typing.innerHTML = `
+                <div class="message-avatar bot">H</div>
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(typing);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
         }
 
         function generateResponse(text) {
             const lower = text.toLowerCase();
-            for (const [key, value] of Object.entries(responses)) {
-                if (lower.includes(key)) return value;
+            for (const [key, response] of Object.entries(botResponses)) {
+                if (lower.includes(key)) return response;
             }
-            return responses.default;
-        }
-
-        function scrollToBottom() {
-            const container = document.getElementById('messagesContainer');
-            container.scrollTop = container.scrollHeight;
+            return botResponses.default;
         }
 
         function handleKeydown(e) {
@@ -1460,130 +1566,123 @@
             }
         }
 
-        function setupTextarea() {
-            const textarea = document.getElementById('messageInput');
-            textarea.addEventListener('input', function() {
-                this.style.height = 'auto';
-                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
-            });
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
         }
 
-        // Search
-        document.getElementById('searchChats').addEventListener('input', renderChats);
-
-        // Theme
-        function setTheme(theme) {
-            currentTheme = theme;
-            document.body.setAttribute('data-theme', theme);
-            document.querySelectorAll('.theme-dot').forEach(d => {
-                d.classList.toggle('active', d.dataset.theme === theme);
-            });
-            localStorage.setItem('theme', theme);
-            showToast(`${theme.charAt(0).toUpperCase() + theme.slice(1)} theme activated`);
-        }
-
-        // Incognito
+        // ========== INCOGNITO ==========
         function toggleIncognito() {
             isIncognito = !isIncognito;
-            document.getElementById('incognitoToggle').classList.toggle('active', isIncognito);
-            document.getElementById('app').classList.toggle('incognito-active', isIncognito);
+            const toggle = document.getElementById('incognitoToggle');
+            const badge = document.getElementById('incognitoBadge');
             
             if (isIncognito) {
-                showToast('🔒 Incognito mode ON — Chats are private');
+                toggle.classList.add('active');
+                badge.classList.remove('hidden');
+                document.getElementById('inputFooter').textContent = 'Incognito mode active — consultations are not saved';
             } else {
-                showToast('Incognito mode OFF — Chats saved to history');
-                saveChats();
+                toggle.classList.remove('active');
+                badge.classList.add('hidden');
+                document.getElementById('inputFooter').textContent = 'Dr. Homeo can make mistakes. Consult a real doctor for serious conditions.';
             }
         }
 
-        // Auth
-        function showModal(mode) {
-            authMode = mode;
-            const modal = document.getElementById('authModal');
-            const title = document.getElementById('modalTitle');
-            const subtitle = document.getElementById('modalSubtitle');
-            const btn = document.getElementById('modalBtn');
-            const nameField = document.getElementById('nameField');
-            const footerText = document.getElementById('modalFooterText');
-            const toggle = document.getElementById('modalToggle');
-
-            if (mode === 'signin') {
-                title.textContent = 'Welcome Back';
-                subtitle.textContent = 'Sign in to access your chat history';
-                btn.textContent = 'Sign In';
-                nameField.style.display = 'none';
-                footerText.textContent = 'Don\'t have an account?';
-                toggle.textContent = 'Sign Up';
-            } else {
-                title.textContent = 'Create Account';
-                subtitle.textContent = 'Join CA Real Estate Advisor';
-                btn.textContent = 'Create Account';
-                nameField.style.display = 'block';
-                footerText.textContent = 'Already have an account?';
-                toggle.textContent = 'Sign In';
-            }
-
-            modal.classList.add('active');
+        // ========== AUTH SYSTEM ==========
+        function openAuth() {
+            document.getElementById('authModal').classList.add('show');
         }
 
-        function closeModal() {
-            document.getElementById('authModal').classList.remove('active');
+        function closeAuth() {
+            document.getElementById('authModal').classList.remove('show');
         }
 
         function toggleAuthMode() {
-            showModal(authMode === 'signin' ? 'signup' : 'signin');
+            isAuthMode = isAuthMode === 'signin' ? 'signup' : 'signin';
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const submit = document.getElementById('authSubmit');
+            const nameGroup = document.getElementById('nameGroup');
+            const toggleText = document.getElementById('authToggleText');
+            const toggleLink = document.getElementById('authToggleLink');
+
+            if (isAuthMode === 'signup') {
+                title.textContent = 'Create Account';
+                subtitle.textContent = 'Start your homeopathic AI journey';
+                submit.textContent = 'Sign Up';
+                nameGroup.style.display = 'block';
+                toggleText.textContent = 'Already have an account?';
+                toggleLink.textContent = 'Sign In';
+            } else {
+                title.textContent = 'Welcome Back';
+                subtitle.textContent = 'Sign in to access your consultation history';
+                submit.textContent = 'Sign In';
+                nameGroup.style.display = 'none';
+                toggleText.textContent = "Don't have an account?";
+                toggleLink.textContent = 'Sign Up';
+            }
         }
 
         function handleAuth(e) {
             e.preventDefault();
-            const email = document.getElementById('emailInput').value;
-            const name = document.getElementById('nameInput').value || email.split('@')[0];
+            const email = document.getElementById('authEmail').value;
+            const name = document.getElementById('authName').value || email.split('@')[0];
             
-            isSignedIn = true;
-            closeModal();
-            
-            document.getElementById('authSection').classList.add('hidden');
-            document.getElementById('userSection').classList.remove('hidden');
+            user = { name, email, plan: 'Pro' };
             document.getElementById('userName').textContent = name;
-            document.getElementById('userEmail').textContent = email;
+            document.getElementById('userPlan').textContent = 'Pro Plan';
             document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
             
-            showToast(`Welcome, ${name}!`);
+            closeAuth();
         }
 
-        function logout() {
-            isSignedIn = false;
-            document.getElementById('authSection').classList.remove('hidden');
-            document.getElementById('userSection').classList.add('hidden');
-            showToast('Signed out successfully');
+        function socialAuth(provider) {
+            const names = { google: 'Google User', apple: 'Apple User' };
+            user = { name: names[provider], email: 'user@' + provider + '.com', plan: 'Pro' };
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userPlan').textContent = 'Pro Plan';
+            document.getElementById('userAvatar').textContent = 'U';
+            closeAuth();
         }
 
-        // Toast
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
+        // ========== MODEL SYSTEM ==========
+        function changeModel() {
+            const select = document.getElementById('modelSelect');
+            currentModel = select.value;
+            const model = models[currentModel];
+            document.getElementById('modelBadge').textContent = model.badge;
+            document.getElementById('chatSubtitle').textContent = model.name + ' • ' + model.desc;
         }
 
-        // Sidebar mobile
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('open');
-        }
-
-        // Close modal on overlay click
-        document.getElementById('authModal').addEventListener('click', (e) => {
-            if (e.target === e.currentTarget) closeModal();
-        });
-
-        // Keyboard shortcuts
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-            if (e.ctrlKey && e.key === 'k') {
-                e.preventDefault();
-                document.getElementById('searchChats').focus();
+        // ========== UTILITIES ==========
+        function exportChat() {
+            if (!currentChatId) {
+                alert('Start a consultation first to export');
+                return;
             }
-        });
+            const chat = chats.find(c => c.id === currentChatId);
+            const data = `Dr. Homeo Consultation\nDate: ${new Date().toLocaleString()}\n\nTopic: ${chat.title}\nModel: ${models[currentModel].name}\n\n[Consultation data would be exported here]`;
+            
+            const blob = new Blob([data], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `consultation-${chat.id}.txt`;
+            a.click();
+        }
+
+        function shareChat() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Dr. Homeo Consultation',
+                    text: 'Check out my homeopathic consultation with Dr. Homeo AI',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+            }
+        }
     </script>
 </body>
 </html>
