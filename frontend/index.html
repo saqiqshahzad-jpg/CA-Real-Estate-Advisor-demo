@@ -1,165 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. Homeo — AI Homeopathic Consultant</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --bg-primary: #fafafa;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #f5f5f5;
-            --bg-hover: #eeeeee;
-            --text-primary: #1a1a1a;
-            --text-secondary: #6b7280;
-            --text-muted: #9ca3af;
-            --border: #e5e7eb;
-            --accent: #059669;
-            --accent-hover: #047857;
-            --accent-light: #d1fae5;
-            --shadow: 0 1px 3px rgba(0,0,0,0.08);
-            --shadow-lg: 0 10px 40px rgba(0,0,0,0.08);
-            --radius: 12px;
-            --radius-sm: 8px;
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --bg-elevated: rgba(255,255,255,0.03);
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-glow: rgba(16,185,129,0.15);
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(255,255,255,0.12);
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --radius: 16px;
+            --radius-sm: 10px;
             --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
-            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* ========== THEME: DARK ========== */
-        [data-theme="dark"] {
-            --bg-primary: #0f0f0f;
-            --bg-secondary: #1a1a1a;
-            --bg-tertiary: #242424;
-            --bg-hover: #2a2a2a;
-            --text-primary: #f5f5f5;
-            --text-secondary: #a1a1aa;
-            --text-muted: #71717a;
-            --border: #27272a;
-            --accent: #10b981;
-            --accent-hover: #34d399;
-            --accent-light: #064e3b;
-            --shadow: 0 1px 3px rgba(0,0,0,0.3);
-            --shadow-lg: 0 10px 40px rgba(0,0,0,0.4);
+        [data-theme="light"] {
+            --bg-primary: #faf9f6;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f0efeb;
+            --bg-elevated: rgba(0,0,0,0.03);
+            --text-primary: #1c1917;
+            --text-secondary: #78716c;
+            --text-muted: #a8a29e;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --accent-glow: rgba(5,150,105,0.12);
+            --border: rgba(0,0,0,0.06);
+            --border-hover: rgba(0,0,0,0.12);
+            --shadow: 0 8px 32px rgba(0,0,0,0.08);
         }
 
-        /* ========== THEME: MIDNIGHT BOOM ========== */
         [data-theme="midnight"] {
-            --bg-primary: #0c0c1e;
-            --bg-secondary: #12122a;
-            --bg-tertiary: #1a1a3e;
-            --bg-hover: #222250;
+            --bg-primary: #020617;
+            --bg-secondary: #0f172a;
+            --bg-tertiary: #1e293b;
+            --bg-elevated: rgba(148,163,184,0.05);
             --text-primary: #e2e8f0;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
-            --border: #1e1e4b;
             --accent: #818cf8;
-            --accent-hover: #a5b4fc;
-            --accent-light: #312e81;
-            --shadow: 0 1px 3px rgba(99,102,241,0.1);
-            --shadow-lg: 0 10px 40px rgba(99,102,241,0.15);
+            --accent-hover: #6366f1;
+            --accent-glow: rgba(129,140,248,0.15);
+            --border: rgba(148,163,184,0.08);
+            --shadow: 0 8px 32px rgba(2,6,23,0.6);
         }
 
-        /* ========== THEME: FOREST BOOM ========== */
         [data-theme="forest"] {
-            --bg-primary: #f0fdf4;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #dcfce7;
-            --bg-hover: #bbf7d0;
-            --text-primary: #14532d;
-            --text-secondary: #166534;
-            --text-muted: #15803d;
-            --border: #86efac;
-            --accent: #16a34a;
-            --accent-hover: #15803d;
-            --accent-light: #dcfce7;
-            --shadow: 0 1px 3px rgba(22,163,74,0.1);
-            --shadow-lg: 0 10px 40px rgba(22,163,74,0.12);
+            --bg-primary: #052e16;
+            --bg-secondary: #064e3b;
+            --bg-tertiary: #065f46;
+            --bg-elevated: rgba(167,243,208,0.05);
+            --text-primary: #ecfdf5;
+            --text-secondary: #a7f3d0;
+            --text-muted: #6ee7b7;
+            --accent: #34d399;
+            --accent-hover: #10b981;
+            --accent-glow: rgba(52,211,153,0.15);
+            --border: rgba(167,243,208,0.08);
+            --shadow: 0 8px 32px rgba(5,46,22,0.5);
         }
 
-        /* ========== THEME: ROSE BOOM ========== */
-        [data-theme="rose"] {
-            --bg-primary: #fff1f2;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #ffe4e6;
-            --bg-hover: #fecdd3;
-            --text-primary: #881337;
-            --text-secondary: #9f1239;
-            --text-muted: #be123c;
-            --border: #fda4af;
-            --accent: #e11d48;
-            --accent-hover: #be123c;
-            --accent-light: #ffe4e6;
-            --shadow: 0 1px 3px rgba(225,29,72,0.1);
-            --shadow-lg: 0 10px 40px rgba(225,29,72,0.12);
+        [data-theme="ocean"] {
+            --bg-primary: #082f49;
+            --bg-secondary: #0c4a6e;
+            --bg-tertiary: #075985;
+            --bg-elevated: rgba(186,230,253,0.05);
+            --text-primary: #f0f9ff;
+            --text-secondary: #bae6fd;
+            --text-muted: #7dd3fc;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-glow: rgba(56,189,248,0.15);
+            --border: rgba(186,230,253,0.08);
+            --shadow: 0 8px 32px rgba(8,47,73,0.5);
         }
 
-        /* ========== THEME: AMBER BOOM ========== */
-        [data-theme="amber"] {
-            --bg-primary: #fffbeb;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #fef3c7;
-            --bg-hover: #fde68a;
-            --text-primary: #78350f;
-            --text-secondary: #92400e;
-            --text-muted: #b45309;
-            --border: #fcd34d;
-            --accent: #d97706;
-            --accent-hover: #b45309;
-            --accent-light: #fef3c7;
-            --shadow: 0 1px 3px rgba(217,119,6,0.1);
-            --shadow-lg: 0 10px 40px rgba(217,119,6,0.12);
+        [data-theme="sunset"] {
+            --bg-primary: #1a0a0a;
+            --bg-secondary: #2a1515;
+            --bg-tertiary: #3a2020;
+            --bg-elevated: rgba(254,215,170,0.05);
+            --text-primary: #fff7ed;
+            --text-secondary: #fdba74;
+            --text-muted: #fb923c;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --accent-glow: rgba(249,115,22,0.15);
+            --border: rgba(254,215,170,0.08);
+            --shadow: 0 8px 32px rgba(26,10,10,0.5);
         }
 
-        /* ========== THEME: SLATE BOOM ========== */
-        [data-theme="slate"] {
-            --bg-primary: #f8fafc;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #f1f5f9;
-            --bg-hover: #e2e8f0;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
-            --border: #cbd5e1;
-            --accent: #3b82f6;
-            --accent-hover: #2563eb;
-            --accent-light: #dbeafe;
-            --shadow: 0 1px 3px rgba(59,130,246,0.1);
-            --shadow-lg: 0 10px 40px rgba(59,130,246,0.12);
-        }
-
-        /* ========== GLOBAL RESET & SELECTION ========== */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        ::selection {
-            background: var(--accent);
-            color: #ffffff;
-        }
-        
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
-
-        body {
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: var(--font);
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
             background: var(--bg-primary);
             color: var(--text-primary);
-            height: 100vh;
-            overflow: hidden;
             transition: var(--transition);
-            -webkit-font-smoothing: antialiased;
         }
 
-        /* ========== APP LAYOUT ========== */
+        /* 3D Canvas */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-hover);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Layout */
         .app {
             display: flex;
             height: 100vh;
             width: 100vw;
+            position: relative;
+            z-index: 1;
         }
 
-        /* ========== SIDEBAR ========== */
+        /* Sidebar */
         .sidebar {
             width: 300px;
             background: var(--bg-secondary);
@@ -167,11 +168,12 @@
             display: flex;
             flex-direction: column;
             transition: var(--transition);
+            position: relative;
             z-index: 10;
         }
 
         .sidebar-header {
-            padding: 20px;
+            padding: 24px 20px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -179,47 +181,45 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
         }
 
         .brand-icon {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
             background: var(--accent);
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 20px;
             color: white;
-            font-weight: 700;
-            font-size: 14px;
-            flex-shrink: 0;
+            box-shadow: 0 0 20px var(--accent-glow);
         }
 
         .brand-text h1 {
-            font-size: 15px;
+            font-size: 18px;
             font-weight: 700;
+            letter-spacing: -0.5px;
             color: var(--text-primary);
-            letter-spacing: -0.3px;
         }
 
         .brand-text span {
             font-size: 11px;
             color: var(--text-muted);
-            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
+            font-weight: 600;
         }
 
-        .new-chat-btn {
+        .btn-new-chat {
             width: 100%;
-            padding: 10px 14px;
+            padding: 12px;
             background: var(--accent);
             color: white;
             border: none;
             border-radius: var(--radius-sm);
-            font-family: var(--font);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -227,57 +227,45 @@
             justify-content: center;
             gap: 8px;
             transition: var(--transition);
+            box-shadow: 0 0 20px var(--accent-glow);
         }
 
-        .new-chat-btn:hover {
-            background: var(--accent-hover);
+        .btn-new-chat:hover {
             transform: translateY(-1px);
-            box-shadow: var(--shadow);
+            box-shadow: 0 4px 24px var(--accent-glow);
+            filter: brightness(1.1);
         }
 
         .search-box {
-            padding: 0 20px 12px;
+            padding: 0 20px 16px;
             position: relative;
         }
 
         .search-box input {
             width: 100%;
-            padding: 8px 12px 8px 32px;
-            background: var(--bg-tertiary);
+            padding: 10px 14px 10px 36px;
+            background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
-            font-family: var(--font);
-            font-size: 13px;
             color: var(--text-primary);
+            font-size: 13px;
             outline: none;
             transition: var(--transition);
         }
 
         .search-box input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-light);
+            box-shadow: 0 0 0 3px var(--accent-glow);
         }
 
-        .search-box input::placeholder {
-            color: var(--text-muted);
-        }
-
-        .search-icon {
+        .search-box::before {
+            content: "🔍";
             position: absolute;
-            left: 28px;
+            left: 32px;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        .sidebar-section-title {
-            padding: 8px 20px;
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
+            font-size: 12px;
+            opacity: 0.5;
         }
 
         .chats-list {
@@ -287,46 +275,39 @@
         }
 
         .chat-item {
-            padding: 10px 12px;
+            padding: 12px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 2px;
+            margin-bottom: 4px;
             transition: var(--transition);
+            border: 1px solid transparent;
             position: relative;
+            overflow: hidden;
         }
 
         .chat-item:hover {
-            background: var(--bg-hover);
+            background: var(--bg-elevated);
+            border-color: var(--border);
         }
 
         .chat-item.active {
-            background: var(--accent-light);
+            background: var(--accent-glow);
+            border-color: var(--accent);
         }
 
-        .chat-item.active .chat-title {
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .chat-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            background: var(--bg-tertiary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            color: var(--text-secondary);
+        .chat-item::before {
+            content: "💬";
+            font-size: 14px;
+            opacity: 0.6;
             flex-shrink: 0;
         }
 
-        .chat-item.active .chat-icon {
-            background: var(--accent);
-            color: white;
+        .chat-item.incognito::before {
+            content: "👻";
+            opacity: 0.8;
         }
 
         .chat-info {
@@ -343,109 +324,50 @@
             text-overflow: ellipsis;
         }
 
-        .chat-time {
+        .chat-meta {
             font-size: 11px;
             color: var(--text-muted);
             margin-top: 2px;
         }
 
-        .chat-actions {
+        .chat-delete {
             opacity: 0;
+            padding: 4px;
+            border-radius: 6px;
             transition: var(--transition);
-            display: flex;
-            gap: 4px;
+            cursor: pointer;
+            font-size: 12px;
         }
 
-        .chat-item:hover .chat-actions {
+        .chat-item:hover .chat-delete {
             opacity: 1;
         }
 
-        .chat-action-btn {
-            width: 24px;
-            height: 24px;
-            border-radius: 4px;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            transition: var(--transition);
-        }
-
-        .chat-action-btn:hover {
-            background: var(--bg-tertiary);
-            color: var(--text-primary);
+        .chat-delete:hover {
+            background: rgba(239,68,68,0.1);
+            color: #ef4444;
         }
 
         .sidebar-footer {
-            padding: 12px 20px;
+            padding: 16px 20px;
             border-top: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .mode-toggle {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 8px 12px;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: var(--transition);
-            font-size: 13px;
-            color: var(--text-secondary);
         }
 
-        .mode-toggle:hover {
-            background: var(--bg-hover);
-        }
-
-        .toggle-switch {
-            width: 36px;
-            height: 20px;
-            background: var(--border);
-            border-radius: 10px;
-            position: relative;
-            transition: var(--transition);
-        }
-
-        .toggle-switch.active {
-            background: var(--accent);
-        }
-
-        .toggle-switch::after {
-            content: '';
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            background: white;
-            border-radius: 50%;
-            top: 2px;
-            left: 2px;
-            transition: var(--transition);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-        }
-
-        .toggle-switch.active::after {
-            left: 18px;
-        }
-
-        .user-section {
+        .user-profile {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 8px 12px;
-            border-radius: var(--radius-sm);
             cursor: pointer;
+            padding: 6px;
+            border-radius: var(--radius-sm);
             transition: var(--transition);
         }
 
-        .user-section:hover {
-            background: var(--bg-hover);
+        .user-profile:hover {
+            background: var(--bg-elevated);
         }
 
         .user-avatar {
@@ -453,17 +375,12 @@
             height: 32px;
             border-radius: 50%;
             background: var(--accent);
-            color: white;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 600;
-            font-size: 13px;
-            flex-shrink: 0;
-        }
-
-        .user-info {
-            flex: 1;
+            font-weight: 700;
+            font-size: 12px;
+            color: white;
         }
 
         .user-name {
@@ -472,392 +389,13 @@
             color: var(--text-primary);
         }
 
-        .user-plan {
-            font-size: 11px;
-            color: var(--accent);
-            font-weight: 500;
-        }
-
-        /* ========== MAIN CHAT AREA ========== */
-        .main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: var(--bg-primary);
-            position: relative;
-        }
-
-        .main-header {
-            height: 60px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 24px;
-            background: var(--bg-secondary);
-            z-index: 5;
-        }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .header-title {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .header-subtitle {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .model-selector {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: var(--transition);
-            position: relative;
-        }
-
-        .model-selector:hover {
-            border-color: var(--accent);
-        }
-
-        .model-selector select {
-            background: transparent;
-            border: none;
-            font-family: var(--font);
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-primary);
-            outline: none;
-            cursor: pointer;
-            appearance: none;
-            padding-right: 16px;
-        }
-
-        .model-badge {
-            font-size: 10px;
-            padding: 2px 6px;
-            background: var(--accent-light);
-            color: var(--accent);
-            border-radius: 4px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .header-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-            background: var(--bg-secondary);
-            color: var(--text-secondary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-            font-size: 15px;
-        }
-
-        .header-btn:hover {
-            background: var(--bg-hover);
-            color: var(--text-primary);
-            border-color: var(--accent);
-        }
-
-        .theme-menu {
-            position: absolute;
-            top: 48px;
-            right: 0;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-lg);
-            padding: 8px;
-            min-width: 180px;
-            display: none;
-            z-index: 100;
-        }
-
-        .theme-menu.show {
-            display: block;
-        }
-
-        .theme-option {
-            padding: 8px 12px;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: var(--transition);
-            color: var(--text-primary);
-        }
-
-        .theme-option:hover {
-            background: var(--bg-hover);
-        }
-
-        .theme-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            border: 2px solid var(--border);
-        }
-
-        .theme-dot.light { background: #fafafa; border-color: #e5e7eb; }
-        .theme-dot.dark { background: #0f0f0f; border-color: #27272a; }
-        .theme-dot.midnight { background: #0c0c1e; border-color: #818cf8; }
-        .theme-dot.forest { background: #f0fdf4; border-color: #16a34a; }
-        .theme-dot.rose { background: #fff1f2; border-color: #e11d48; }
-        .theme-dot.amber { background: #fffbeb; border-color: #d97706; }
-        .theme-dot.slate { background: #f8fafc; border-color: #3b82f6; }
-
-        /* ========== CHAT MESSAGES ========== */
-        .chat-container {
-            flex: 1;
-            overflow-y: auto;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .welcome-screen {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            text-align: center;
-            gap: 24px;
-        }
-
-        .welcome-icon {
-            width: 64px;
-            height: 64px;
-            background: var(--accent-light);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            color: var(--accent);
-        }
-
-        .welcome-title {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: -0.5px;
-        }
-
-        .welcome-subtitle {
-            font-size: 15px;
-            color: var(--text-secondary);
-            max-width: 500px;
-            line-height: 1.6;
-        }
-
-        .suggestion-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-            max-width: 600px;
-        }
-
-        .chip {
-            padding: 8px 16px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 100px;
-            font-size: 13px;
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: var(--transition);
-            font-family: var(--font);
-        }
-
-        .chip:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: var(--accent-light);
-        }
-
-        .message {
-            display: flex;
-            gap: 16px;
-            max-width: 800px;
-            width: 100%;
-            margin: 0 auto;
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .message-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            font-size: 14px;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .message-avatar.user {
-            background: var(--bg-tertiary);
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-        }
-
-        .message-avatar.bot {
-            background: var(--accent);
-            color: white;
-        }
-
-        .message-content {
-            flex: 1;
-            padding: 14px 18px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            font-size: 14px;
-            line-height: 1.7;
-            color: var(--text-primary);
-            box-shadow: var(--shadow);
-        }
-
-        .message.user .message-content {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-        }
-
-        .message.user .message-content ::selection {
-            background: rgba(255,255,255,0.3);
-            color: white;
-        }
-
-        .message-time {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 6px;
-            font-weight: 500;
-        }
-
-        .message.user .message-time {
-            color: rgba(255,255,255,0.7);
-        }
-
-        .typing-indicator {
-            display: flex;
-            gap: 4px;
-            padding: 4px 0;
-        }
-
-        .typing-dot {
-            width: 6px;
-            height: 6px;
-            background: var(--text-muted);
-            border-radius: 50%;
-            animation: typing 1.4s infinite;
-        }
-
-        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-
-        @keyframes typing {
-            0%, 60%, 100% { transform: translateY(0); }
-            30% { transform: translateY(-4px); }
-        }
-
-        /* ========== INPUT AREA ========== */
-        .input-area {
-            padding: 20px 24px 24px;
-            background: var(--bg-primary);
-            border-top: 1px solid var(--border);
-        }
-
-        .input-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .input-box {
-            display: flex;
-            align-items: flex-end;
-            gap: 12px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 12px 16px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-        }
-
-        .input-box:focus-within {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-light), var(--shadow);
-        }
-
-        .input-box textarea {
-            flex: 1;
-            border: none;
-            background: transparent;
-            font-family: var(--font);
-            font-size: 14px;
-            color: var(--text-primary);
-            outline: none;
-            resize: none;
-            max-height: 120px;
-            line-height: 1.5;
-        }
-
-        .input-box textarea::placeholder {
-            color: var(--text-muted);
-        }
-
-        .input-actions {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .input-btn {
+        .settings-btn {
             width: 32px;
             height: 32px;
-            border-radius: 8px;
-            border: none;
+            border-radius: 50%;
+            border: 1px solid var(--border);
             background: transparent;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -866,35 +404,508 @@
             font-size: 16px;
         }
 
-        .input-btn:hover {
-            background: var(--bg-hover);
+        .settings-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: rotate(30deg);
+        }
+
+        /* Main Area */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header {
+            height: 64px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            background: rgba(var(--bg-primary), 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 5;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .model-selector {
+            position: relative;
+        }
+
+        .model-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .model-trigger:hover {
+            border-color: var(--border-hover);
+        }
+
+        .model-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 240px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .model-dropdown.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .model-option {
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .model-option:hover {
+            background: var(--bg-elevated);
+        }
+
+        .model-option.active {
+            background: var(--accent-glow);
+        }
+
+        .model-option .model-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            background: var(--bg-tertiary);
+        }
+
+        .model-option .model-info {
+            flex: 1;
+        }
+
+        .model-option .model-name {
+            font-size: 13px;
+            font-weight: 600;
             color: var(--text-primary);
         }
 
-        .send-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            border: none;
-            background: var(--accent);
-            color: white;
+        .model-option .model-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .incognito-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .incognito-toggle.active {
+            background: rgba(239,68,68,0.1);
+            border-color: rgba(239,68,68,0.3);
+            color: #ef4444;
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-elevated);
+            color: var(--text-secondary);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .auth-btn {
+            padding: 8px 16px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 20%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+        }
+
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 24px;
+            box-shadow: 0 0 40px var(--accent-glow);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .empty-state h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .empty-state p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 32px;
+            justify-content: center;
+        }
+
+        .suggestion-chip {
+            padding: 10px 18px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .suggestion-chip:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .message {
+            display: flex;
+            gap: 16px;
+            max-width: 100%;
+            animation: messageIn 0.4s ease forwards;
+        }
+
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 14px;
+            font-weight: 700;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
         }
 
-        .send-btn:hover {
-            background: var(--accent-hover);
-            transform: scale(1.05);
+        .message.user .message-avatar {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
         }
 
-        .send-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
+        .message-content {
+            flex: 1;
+            max-width: calc(100% - 60px);
+        }
+
+        .message-bubble {
+            padding: 14px 18px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-primary);
+            position: relative;
+            overflow-wrap: break-word;
+        }
+
+        .message.user .message-bubble {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .message-bubble pre {
+            background: var(--bg-tertiary);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+            margin: 12px 0;
+            border: 1px solid var(--border);
+        }
+
+        .message-bubble code {
+            font-family: var(--font-mono);
+            font-size: 13px;
+        }
+
+        .message-bubble p {
+            margin-bottom: 12px;
+        }
+
+        .message-bubble p:last-child {
+            margin-bottom: 0;
+        }
+
+        .message-bubble ul, .message-bubble ol {
+            margin: 12px 0;
+            padding-left: 20px;
+        }
+
+        .message-bubble li {
+            margin-bottom: 6px;
+        }
+
+        .message-bubble strong {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .message.user .message-bubble strong {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .message-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .message.user .message-meta {
+            justify-content: flex-end;
+        }
+
+        .model-badge {
+            padding: 2px 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 18px;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 20px 20%;
+            border-top: 1px solid var(--border);
+            background: rgba(var(--bg-primary), 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow);
+        }
+
+        .input-wrapper textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 15px;
+            line-height: 1.5;
+            resize: none;
+            max-height: 200px;
+            min-height: 24px;
+            font-family: var(--font);
+        }
+
+        .input-wrapper textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 18px;
+        }
+
+        .input-btn:hover {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
+        .input-btn.send {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .input-btn.send:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--accent-glow);
         }
 
         .input-footer {
@@ -903,69 +914,57 @@
             align-items: center;
             margin-top: 8px;
             padding: 0 4px;
-        }
-
-        .input-footer-text {
             font-size: 11px;
             color: var(--text-muted);
         }
 
-        .input-footer-text.incognito {
-            color: var(--accent);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        /* ========== MODALS ========== */
+        /* Modals */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(4px);
-            display: none;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
             align-items: center;
             justify-content: center;
             z-index: 1000;
-            animation: fadeIn 0.2s ease;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
         }
 
-        .modal-overlay.show {
-            display: flex;
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
         }
 
         .modal {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            width: 100%;
-            max-width: 420px;
+            width: 420px;
+            max-width: 90vw;
             padding: 32px;
-            box-shadow: var(--shadow-lg);
-            animation: slideUp 0.3s ease;
+            box-shadow: var(--shadow);
+            transform: scale(0.95);
+            transition: var(--transition);
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .modal-overlay.active .modal {
+            transform: scale(1);
         }
 
-        .modal-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .modal-header h2 {
+        .modal h2 {
             font-size: 22px;
             font-weight: 700;
-            color: var(--text-primary);
             margin-bottom: 8px;
+            color: var(--text-primary);
         }
 
-        .modal-header p {
+        .modal p {
             font-size: 14px;
             color: var(--text-secondary);
+            margin-bottom: 24px;
         }
 
         .form-group {
@@ -976,49 +975,48 @@
             display: block;
             font-size: 13px;
             font-weight: 600;
-            color: var(--text-primary);
+            color: var(--text-secondary);
             margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .form-group input {
             width: 100%;
-            padding: 10px 14px;
-            background: var(--bg-tertiary);
+            padding: 12px 14px;
+            background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
-            font-family: var(--font);
-            font-size: 14px;
             color: var(--text-primary);
+            font-size: 14px;
             outline: none;
             transition: var(--transition);
         }
 
         .form-group input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-light);
+            box-shadow: 0 0 0 3px var(--accent-glow);
         }
 
-        .form-group input::placeholder {
-            color: var(--text-muted);
-        }
-
-        .submit-btn {
+        .btn-submit {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             background: var(--accent);
             color: white;
             border: none;
             border-radius: var(--radius-sm);
-            font-family: var(--font);
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
             transition: var(--transition);
             margin-top: 8px;
+            box-shadow: 0 0 20px var(--accent-glow);
         }
 
-        .submit-btn:hover {
-            background: var(--accent-hover);
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 24px var(--accent-glow);
+            filter: brightness(1.1);
         }
 
         .modal-footer {
@@ -1030,659 +1028,1161 @@
 
         .modal-footer a {
             color: var(--accent);
+            text-decoration: none;
             font-weight: 600;
             cursor: pointer;
-            text-decoration: none;
         }
 
         .modal-footer a:hover {
             text-decoration: underline;
         }
 
-        .divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 20px 0;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .divider::before,
-        .divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        .social-btn {
-            width: 100%;
-            padding: 10px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            font-family: var(--font);
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-primary);
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-elevated);
+            color: var(--text-secondary);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            font-size: 18px;
             transition: var(--transition);
-            margin-bottom: 8px;
         }
 
-        .social-btn:hover {
-            background: var(--bg-hover);
+        .close-modal:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            z-index: 100;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .settings-panel.open {
+            right: 0;
+        }
+
+        .settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .settings-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .settings-section {
+            margin-bottom: 32px;
+        }
+
+        .settings-section h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .theme-card {
+            aspect-ratio: 1;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .theme-card:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-card.active {
             border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
         }
 
-        /* ========== RESPONSIVE ========== */
-        @media (max-width: 768px) {
+        .theme-card::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            backdrop-filter: blur(4px);
+        }
+
+        .theme-dark { background: #0a0a0a; }
+        .theme-light { background: #faf9f6; }
+        .theme-midnight { background: #020617; }
+        .theme-forest { background: #052e16; }
+        .theme-ocean { background: #082f49; }
+        .theme-sunset { background: #1a0a0a; }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 14px 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            animation: toastIn 0.4s ease, toastOut 0.4s ease 2.6s forwards;
+            max-width: 320px;
+        }
+
+        @keyframes toastIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes toastOut {
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
             .sidebar {
-                position: fixed;
+                position: absolute;
                 left: -300px;
                 height: 100vh;
             }
-            
             .sidebar.open {
                 left: 0;
             }
-            
-            .main-header {
-                padding: 0 16px;
-            }
-            
-            .chat-container {
-                padding: 16px;
-            }
-            
-            .input-area {
-                padding: 12px 16px 16px;
+            .chat-area, .input-area {
+                padding-left: 24px;
+                padding-right: 24px;
             }
         }
 
-        /* ========== UTILITIES ========== */
-        .hidden { display: none !important; }
-        
-        .badge {
-            display: inline-flex;
+        /* Selection */
+        ::selection {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Loading overlay */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            padding: 2px 8px;
-            background: var(--accent-light);
-            color: var(--accent);
-            border-radius: 100px;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s;
         }
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: #10b981;
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
             border-radius: 50%;
-            animation: pulse 2s infinite;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px var(--accent-glow);
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
 
-        /* Markdown-like styling in messages */
-        .message-content strong { font-weight: 600; }
-        .message-content em { font-style: italic; }
-        .message-content code {
-            font-family: var(--font-mono);
-            background: var(--bg-tertiary);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 12px;
+        .loader p {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
-        .message.user .message-content code {
-            background: rgba(255,255,255,0.2);
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
         }
     </style>
 </head>
-<body data-theme="light">
+<body>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-ring"></div>
+        <p>Dr. Homeo</p>
+    </div>
+
+    <!-- 3D Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- App -->
     <div class="app">
-        <!-- SIDEBAR -->
+        <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="brand">
-                    <div class="brand-icon">H</div>
+                    <div class="brand-icon">🌿</div>
                     <div class="brand-text">
                         <h1>Dr. Homeo</h1>
                         <span>AI Consultant</span>
                     </div>
                 </div>
-                <button class="new-chat-btn" onclick="newChat()">
+                <button class="btn-new-chat" onclick="app.newChat()">
                     <span>+</span> New Consultation
                 </button>
             </div>
-
+            
             <div class="search-box">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="chatSearch" placeholder="Search consultations..." oninput="searchChats()">
+                <input type="text" id="searchChats" placeholder="Search consultations..." oninput="app.searchChats(this.value)">
             </div>
-
-            <div class="sidebar-section-title">Recent Consultations</div>
-            <div class="chats-list" id="chatsList">
-                <!-- Chats injected by JS -->
-            </div>
-
+            
+            <div class="chats-list" id="chatsList"></div>
+            
             <div class="sidebar-footer">
-                <div class="mode-toggle" onclick="toggleIncognito()">
-                    <span>🕵️ Incognito Mode</span>
-                    <div class="toggle-switch" id="incognitoToggle"></div>
+                <div class="user-profile" id="userProfile" onclick="app.toggleAuthModal()">
+                    <div class="user-avatar" id="userAvatar">?</div>
+                    <div class="user-name" id="userName">Sign In</div>
                 </div>
-                <div class="user-section" onclick="openAuth()">
-                    <div class="user-avatar" id="userAvatar">G</div>
-                    <div class="user-info">
-                        <div class="user-name" id="userName">Guest User</div>
-                        <div class="user-plan" id="userPlan">Free Plan</div>
-                    </div>
-                </div>
+                <button class="settings-btn" onclick="app.toggleSettings()">⚙️</button>
             </div>
         </aside>
 
-        <!-- MAIN CHAT -->
+        <!-- Main -->
         <main class="main">
             <header class="main-header">
                 <div class="header-left">
-                    <div class="status-dot"></div>
-                    <div>
-                        <div class="header-title" id="chatTitle">New Consultation</div>
-                        <div class="header-subtitle" id="chatSubtitle">Dr. Homeo AI • Ready to help</div>
+                    <button class="mobile-menu-btn" onclick="app.toggleSidebar()">☰</button>
+                    
+                    <div class="model-selector">
+                        <div class="model-trigger" onclick="app.toggleModelDropdown()">
+                            <span id="currentModelIcon">🧠</span>
+                            <span id="currentModelName">GPT-4</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="model-dropdown" id="modelDropdown">
+                            <div class="model-option active" onclick="app.selectModel('gpt4')">
+                                <div class="model-icon">🧠</div>
+                                <div class="model-info">
+                                    <div class="model-name">GPT-4</div>
+                                    <div class="model-desc">Clinical & structured</div>
+                                </div>
+                            </div>
+                            <div class="model-option" onclick="app.selectModel('claude')">
+                                <div class="model-icon">🌙</div>
+                                <div class="model-info">
+                                    <div class="model-name">Claude 3</div>
+                                    <div class="model-desc">Thoughtful & gentle</div>
+                                </div>
+                            </div>
+                            <div class="model-option" onclick="app.selectModel('gemini')">
+                                <div class="model-icon">♊</div>
+                                <div class="model-info">
+                                    <div class="model-name">Gemini Pro</div>
+                                    <div class="model-desc">Direct & efficient</div>
+                                </div>
+                            </div>
+                            <div class="model-option" onclick="app.selectModel('llama')">
+                                <div class="model-icon">🦙</div>
+                                <div class="model-info">
+                                    <div class="model-name">Llama 3</div>
+                                    <div class="model-desc">Warm & conversational</div>
+                                </div>
+                            </div>
+                            <div class="model-option" onclick="app.selectModel('homeo')">
+                                <div class="model-icon">🌿</div>
+                                <div class="model-info">
+                                    <div class="model-name">HomeoGPT</div>
+                                    <div class="model-desc">Homeopathic specialist</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div style="display: flex; align-items: center; gap: 12px;">
-                    <div class="model-selector">
-                        <span class="model-badge" id="modelBadge">PRO</span>
-                        <select id="modelSelect" onchange="changeModel()">
-                            <option value="homeo-gpt">🏥 Dr. Homeo GPT</option>
-                            <option value="homeo-pro">⚡ Dr. Homeo Pro</option>
-                            <option value="homeo-ultra">🧠 Dr. Homeo Ultra</option>
-                            <option value="materia-medica">📚 Materia Medica AI</option>
-                            <option value="repertory">🔍 Repertory AI</option>
-                            <option value="clinical">🩺 Clinical Assistant</option>
-                        </select>
+                <div class="header-right">
+                    <div class="incognito-toggle" id="incognitoToggle" onclick="app.toggleIncognito()">
+                        <span>👻</span>
+                        <span>Incognito</span>
                     </div>
-
-                    <div class="header-actions">
-                        <button class="header-btn" onclick="toggleThemeMenu()" title="Themes">🎨</button>
-                        <div class="theme-menu" id="themeMenu">
-                            <div class="theme-option" onclick="setTheme('light')">
-                                <div class="theme-dot light"></div> Light
-                            </div>
-                            <div class="theme-option" onclick="setTheme('dark')">
-                                <div class="theme-dot dark"></div> Dark
-                            </div>
-                            <div class="theme-option" onclick="setTheme('midnight')">
-                                <div class="theme-dot midnight"></div> Midnight
-                            </div>
-                            <div class="theme-option" onclick="setTheme('forest')">
-                                <div class="theme-dot forest"></div> Forest
-                            </div>
-                            <div class="theme-option" onclick="setTheme('rose')">
-                                <div class="theme-dot rose"></div> Rose
-                            </div>
-                            <div class="theme-option" onclick="setTheme('amber')">
-                                <div class="theme-dot amber"></div> Amber
-                            </div>
-                            <div class="theme-option" onclick="setTheme('slate')">
-                                <div class="theme-dot slate"></div> Slate
-                            </div>
-                        </div>
-                        <button class="header-btn" onclick="exportChat()" title="Export">📥</button>
-                        <button class="header-btn" onclick="shareChat()" title="Share">🔗</button>
-                    </div>
+                    <button class="theme-toggle" onclick="app.toggleTheme()" id="themeBtn">🎨</button>
+                    <button class="auth-btn" id="authBtn" onclick="app.toggleAuthModal()">Sign In</button>
                 </div>
             </header>
 
-            <div class="chat-container" id="chatContainer">
-                <div class="welcome-screen" id="welcomeScreen">
-                    <div class="welcome-icon">🏥</div>
-                    <h2 class="welcome-title">Welcome to Dr. Homeo</h2>
-                    <p class="welcome-subtitle">
-                        Your AI-powered homeopathic consultant. Describe your symptoms, 
-                        and I'll help you find the right remedy using classical homeopathy principles.
-                    </p>
-                    <div class="suggestion-chips">
-                        <button class="chip" onclick="sendSuggestion('I have chronic headaches with sensitivity to light')">Chronic headaches</button>
-                        <button class="chip" onclick="sendSuggestion('My child has anxiety before exams')">Child anxiety</button>
-                        <button class="chip" onclick="sendSuggestion('I suffer from insomnia and restless mind')">Insomnia</button>
-                        <button class="chip" onclick="sendSuggestion('Digestive issues after eating fatty food')">Digestive issues</button>
-                        <button class="chip" onclick="sendSuggestion('Skin eczema that worsens in winter')">Skin eczema</button>
-                        <button class="chip" onclick="sendSuggestion('Joint pain that improves with movement')">Joint pain</button>
+            <div class="chat-area" id="chatArea">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">🌿</div>
+                    <h2>Welcome to Dr. Homeo</h2>
+                    <p>Your AI-powered homeopathic consultant. Describe your symptoms, emotions, and constitution for a personalized remedy suggestion.</p>
+                    <div class="suggestions">
+                        <div class="suggestion-chip" onclick="app.sendSuggestion('I have chronic anxiety with restlessness and palpitations')">Anxiety & Restlessness</div>
+                        <div class="suggestion-chip" onclick="app.sendSuggestion('Frequent headaches triggered by stress and sunlight')">Stress Headaches</div>
+                        <div class="suggestion-chip" onclick="app.sendSuggestion('Insomnia with racing thoughts at night')">Sleep Disorders</div>
+                        <div class="suggestion-chip" onclick="app.sendSuggestion('Digestive issues with bloating after meals')">Digestive Problems</div>
+                        <div class="suggestion-chip" onclick="app.sendSuggestion('Skin eczema that worsens in winter')">Skin Conditions</div>
                     </div>
                 </div>
+                <div id="messagesContainer" style="display:none; width:100%;"></div>
             </div>
 
             <div class="input-area">
                 <div class="input-wrapper">
-                    <div class="input-box">
-                        <textarea 
-                            id="messageInput" 
-                            placeholder="Describe your symptoms in detail..." 
-                            rows="1"
-                            onkeydown="handleKeydown(event)"
-                            oninput="autoResize(this)"
-                        ></textarea>
-                        <div class="input-actions">
-                            <button class="input-btn" title="Attach file">📎</button>
-                            <button class="input-btn" title="Voice input">🎤</button>
-                            <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">➤</button>
-                        </div>
+                    <textarea id="messageInput" placeholder="Describe your symptoms, mood, or constitution..." rows="1" onkeydown="app.handleKeydown(event)"></textarea>
+                    <div class="input-actions">
+                        <button class="input-btn" title="Attach file" onclick="app.showToast('File upload coming soon')">📎</button>
+                        <button class="input-btn send" title="Send message" onclick="app.sendMessage()">➤</button>
                     </div>
-                    <div class="input-footer">
-                        <span class="input-footer-text" id="inputFooter">Dr. Homeo can make mistakes. Consult a real doctor for serious conditions.</span>
-                        <span class="input-footer-text incognito hidden" id="incognitoBadge">🕵️ Incognito — Chat won't be saved</span>
-                    </div>
+                </div>
+                <div class="input-footer">
+                    <span id="modelStatus">GPT-4 • Ready</span>
+                    <span>Press Enter to send, Shift+Enter for new line</span>
                 </div>
             </div>
         </main>
     </div>
 
-    <!-- AUTH MODAL -->
+    <!-- Auth Modal -->
     <div class="modal-overlay" id="authModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h2 id="authTitle">Welcome Back</h2>
-                <p id="authSubtitle">Sign in to access your consultation history</p>
-            </div>
-            
-            <form id="authForm" onsubmit="handleAuth(event)">
-                <div class="form-group" id="nameGroup" style="display: none;">
-                    <label>Full Name</label>
-                    <input type="text" id="authName" placeholder="Dr. John Doe">
-                </div>
+        <div class="modal" style="position:relative;">
+            <button class="close-modal" onclick="app.toggleAuthModal()">×</button>
+            <div id="signInForm">
+                <h2>Welcome Back</h2>
+                <p>Sign in to sync your consultations across devices.</p>
                 <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" id="authEmail" placeholder="doctor@example.com" required>
+                    <label>Email</label>
+                    <input type="email" id="signInEmail" placeholder="doctor@homeo.ai">
                 </div>
                 <div class="form-group">
                     <label>Password</label>
-                    <input type="password" id="authPassword" placeholder="••••••••" required>
+                    <input type="password" id="signInPassword" placeholder="••••••••">
                 </div>
-                <button type="submit" class="submit-btn" id="authSubmit">Sign In</button>
-            </form>
-
-            <div class="divider">or continue with</div>
-            
-            <button class="social-btn" onclick="socialAuth('google')">
-                <span>🔍</span> Continue with Google
-            </button>
-            <button class="social-btn" onclick="socialAuth('apple')">
-                <span>🍎</span> Continue with Apple
-            </button>
-
-            <div class="modal-footer">
-                <span id="authToggleText">Don't have an account?</span>
-                <a onclick="toggleAuthMode()" id="authToggleLink">Sign Up</a>
+                <button class="btn-submit" onclick="app.signIn()">Sign In</button>
+                <div class="modal-footer">
+                    Don't have an account? <a onclick="app.showSignUp()">Sign Up</a>
+                </div>
             </div>
-            
-            <button class="header-btn" style="position: absolute; top: 16px; right: 16px; border: none;" onclick="closeAuth()">✕</button>
+            <div id="signUpForm" style="display:none;">
+                <h2>Join Dr. Homeo</h2>
+                <p>Create your professional account.</p>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signUpName" placeholder="Dr. John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signUpEmail" placeholder="doctor@homeo.ai">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signUpPassword" placeholder="Min 8 characters">
+                </div>
+                <button class="btn-submit" onclick="app.signUp()">Create Account</button>
+                <div class="modal-footer">
+                    Already have an account? <a onclick="app.showSignIn()">Sign In</a>
+                </div>
+            </div>
         </div>
     </div>
 
-    <script>
-        // ========== STATE ==========
-        let currentTheme = 'light';
-        let isIncognito = false;
-        let isAuthMode = 'signin'; // 'signin' or 'signup'
-        let currentChatId = null;
-        let currentModel = 'homeo-gpt';
-        let user = null;
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h2>Settings</h2>
+            <button class="close-modal" onclick="app.toggleSettings()">×</button>
+        </div>
         
-        const chats = [
-            { id: 1, title: 'Headache & Migraine', time: '2 min ago', messages: [] },
-            { id: 2, title: 'Child Fever Remedy', time: '1 hour ago', messages: [] },
-            { id: 3, title: 'Skin Allergy Consult', time: '3 hours ago', messages: [] },
-            { id: 4, title: 'Sleep Disorder', time: 'Yesterday', messages: [] },
-            { id: 5, title: 'Joint Pain Analysis', time: '2 days ago', messages: [] },
-        ];
+        <div class="settings-section">
+            <h3>Appearance</h3>
+            <div class="theme-grid">
+                <div class="theme-card theme-dark active" data-label="Dark" onclick="app.setTheme('dark')"></div>
+                <div class="theme-card theme-light" data-label="Light" onclick="app.setTheme('light')"></div>
+                <div class="theme-card theme-midnight" data-label="Midnight" onclick="app.setTheme('midnight')"></div>
+                <div class="theme-card theme-forest" data-label="Forest" onclick="app.setTheme('forest')"></div>
+                <div class="theme-card theme-ocean" data-label="Ocean" onclick="app.setTheme('ocean')"></div>
+                <div class="theme-card theme-sunset" data-label="Sunset" onclick="app.setTheme('sunset')"></div>
+            </div>
+        </div>
 
-        const models = {
-            'homeo-gpt': { name: 'Dr. Homeo GPT', badge: 'FREE', desc: 'General homeopathic consultation' },
-            'homeo-pro': { name: 'Dr. Homeo Pro', badge: 'PRO', desc: 'Advanced remedy analysis' },
-            'homeo-ultra': { name: 'Dr. Homeo Ultra', badge: 'ULTRA', desc: 'Deep constitutional prescribing' },
-            'materia-medica': { name: 'Materia Medica AI', badge: 'PRO', desc: 'Materia medica reference' },
-            'repertory': { name: 'Repertory AI', badge: 'PRO', desc: 'Symptom repertorization' },
-            'clinical': { name: 'Clinical Assistant', badge: 'ULTRA', desc: 'Clinical case management' }
-        };
+        <div class="settings-section">
+            <h3>Data</h3>
+            <button class="btn-submit" style="background: var(--bg-tertiary); color: var(--text-primary); box-shadow: none;" onclick="app.clearAllData()">
+                Clear All Data
+            </button>
+            <p style="margin-top: 8px; font-size: 12px;">This will delete all chats and settings. Cannot be undone.</p>
+        </div>
 
-        const botResponses = {
-            'headache': 'Based on your symptoms, I recommend considering **Natrum Muriaticum 30C** if your headaches are triggered by sun exposure and worsen with noise. Alternatively, **Nux Vomica** may help if the headache is associated with digestive issues and irritability. Please consult a qualified homeopath for constitutional prescribing.',
-            'anxiety': 'For anxiety symptoms, **Argentum Nitricum** is often indicated when there is anticipatory anxiety with trembling. **Gelsemium** may be more suitable if the anxiety is accompanied by weakness and dizziness. Would you like me to analyze more specific symptoms?',
-            'insomnia': 'For insomnia with a restless mind, **Coffea Cruda** is highly effective. If your sleeplessness is due to grief or emotional upset, **Ignatia Amara** would be more appropriate. **Nux Vomica** helps when sleep is disturbed by overindulgence in stimulants.',
-            'digestive': 'Digestive issues after fatty food strongly suggest **Pulsatilla** or **China Officinalis**. If there is burning pain and relief from cold drinks, **Phosphorus** may be indicated. Could you describe the exact nature of your discomfort?',
-            'skin': 'Winter-worsening eczema often responds well to **Petroleum** or **Graphites**. If the skin is dry, cracked, and bleeding, **Graphites 30C** is strongly indicated. For moist, oozing eruptions, consider **Mezereum**.',
-            'joint': 'Joint pain that improves with movement is the keynote of **Rhus Toxicodendron**. If the pain worsens with initial movement but improves with continued motion, this is your remedy. **Bryonia** is the opposite — pain worsens with any motion.',
-            'default': 'Thank you for sharing your symptoms. In classical homeopathy, we look at the totality of symptoms including mental, emotional, and physical aspects. Could you provide more details about:\n\n• When did this start?\n• What makes it better or worse?\n• Any associated emotional state?\n• Time of day when symptoms are strongest?\n\nThis will help me narrow down the most similimum remedy for you.'
-        };
+        <div class="settings-section">
+            <h3>About</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                Dr. Homeo v1.0<br>
+                Professional AI Homeopathic Consultant<br><br>
+                Built for practitioners and patients seeking classical homeopathic guidance through AI-powered repertorization and materia medica analysis.
+            </p>
+        </div>
+    </div>
 
-        // ========== INIT ==========
-        document.addEventListener('DOMContentLoaded', () => {
-            renderChats();
-            loadTheme();
-            
-            // Close theme menu when clicking outside
-            document.addEventListener('click', (e) => {
-                if (!e.target.closest('.header-btn') && !e.target.closest('.theme-menu')) {
-                    document.getElementById('themeMenu').classList.remove('show');
-                }
-            });
-        });
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
 
-        // ========== THEME SYSTEM ==========
-        function setTheme(theme) {
-            currentTheme = theme;
-            document.body.setAttribute('data-theme', theme);
-            localStorage.setItem('drhomeo-theme', theme);
-            document.getElementById('themeMenu').classList.remove('show');
-        }
-
-        function loadTheme() {
-            const saved = localStorage.getItem('drhomeo-theme') || 'light';
-            setTheme(saved);
-        }
-
-        function toggleThemeMenu() {
-            document.getElementById('themeMenu').classList.toggle('show');
-        }
-
-        // ========== CHAT SYSTEM ==========
-        function renderChats() {
-            const list = document.getElementById('chatsList');
-            const search = document.getElementById('chatSearch').value.toLowerCase();
-            const filtered = chats.filter(c => c.title.toLowerCase().includes(search));
-            
-            list.innerHTML = filtered.map(chat => `
-                <div class="chat-item ${chat.id === currentChatId ? 'active' : ''}" onclick="loadChat(${chat.id})">
-                    <div class="chat-icon">💬</div>
-                    <div class="chat-info">
-                        <div class="chat-title">${chat.title}</div>
-                        <div class="chat-time">${chat.time}</div>
-                    </div>
-                    <div class="chat-actions">
-                        <button class="chat-action-btn" onclick="event.stopPropagation(); deleteChat(${chat.id})" title="Delete">🗑</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function searchChats() {
-            renderChats();
-        }
-
-        function newChat() {
-            currentChatId = null;
-            document.getElementById('chatTitle').textContent = 'New Consultation';
-            document.getElementById('chatSubtitle').textContent = 'Dr. Homeo AI • Ready to help';
-            document.getElementById('welcomeScreen').classList.remove('hidden');
-            document.getElementById('chatContainer').querySelectorAll('.message').forEach(m => m.remove());
-            renderChats();
-        }
-
-        function loadChat(id) {
-            currentChatId = id;
-            const chat = chats.find(c => c.id === id);
-            if (chat) {
-                document.getElementById('chatTitle').textContent = chat.title;
-                document.getElementById('chatSubtitle').textContent = 'Previous consultation • ' + chat.time;
-                document.getElementById('welcomeScreen').classList.add('hidden');
-                // In real app, load messages here
-            }
-            renderChats();
-        }
-
-        function deleteChat(id) {
-            if (confirm('Delete this consultation?')) {
-                const idx = chats.findIndex(c => c.id === id);
-                if (idx > -1) chats.splice(idx, 1);
-                if (currentChatId === id) newChat();
-                renderChats();
-            }
-        }
-
-        // ========== MESSAGING ==========
-        function sendSuggestion(text) {
-            document.getElementById('messageInput').value = text;
-            sendMessage();
-        }
-
-        function sendMessage() {
-            const input = document.getElementById('messageInput');
-            const text = input.value.trim();
-            if (!text) return;
-
-            // Hide welcome screen
-            document.getElementById('welcomeScreen').classList.add('hidden');
-
-            // Add user message
-            addMessage(text, 'user');
-            input.value = '';
-            input.style.height = 'auto';
-
-            // Show typing
-            showTyping();
-
-            // Generate response
-            setTimeout(() => {
-                removeTyping();
-                const response = generateResponse(text);
-                addMessage(response, 'bot');
+    <script>
+        // ==================== 3D SCENE ====================
+        const scene3D = {
+            init() {
+                const container = document.getElementById('canvas-container');
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
                 
-                // Save to chat if not incognito
-                if (!isIncognito && !currentChatId) {
-                    const newChat = {
-                        id: Date.now(),
-                        title: text.slice(0, 30) + '...',
-                        time: 'Just now',
-                        messages: []
-                    };
-                    chats.unshift(newChat);
-                    currentChatId = newChat.id;
-                    renderChats();
-                }
-            }, 1500 + Math.random() * 1000);
-        }
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
 
-        function addMessage(text, sender) {
-            const container = document.getElementById('chatContainer');
-            const msg = document.createElement('div');
-            msg.className = `message ${sender}`;
-            
-            const avatar = sender === 'user' ? 
-                '<div class="message-avatar user">U</div>' : 
-                '<div class="message-avatar bot">H</div>';
-            
-            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            
-            msg.innerHTML = `
-                ${avatar}
-                <div>
-                    <div class="message-content">${formatMessage(text)}</div>
-                    <div class="message-time">${time}</div>
-                </div>
-            `;
-            
-            container.appendChild(msg);
-            container.scrollTop = container.scrollHeight;
-        }
+                // Lights
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+                scene.add(ambientLight);
+                
+                const pointLight = new THREE.PointLight(0x10b981, 1, 100);
+                pointLight.position.set(5, 5, 5);
+                scene.add(pointLight);
 
-        function formatMessage(text) {
-            // Simple markdown-like formatting
-            return text
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                .replace(/`(.*?)`/g, '<code>$1</code>')
-                .replace(/\n/g, '<br>');
-        }
+                const pointLight2 = new THREE.PointLight(0x3b82f6, 0.6, 100);
+                pointLight2.position.set(-5, -5, 5);
+                scene.add(pointLight2);
 
-        function showTyping() {
-            const container = document.getElementById('chatContainer');
-            const typing = document.createElement('div');
-            typing.className = 'message bot';
-            typing.id = 'typingIndicator';
-            typing.innerHTML = `
-                <div class="message-avatar bot">H</div>
-                <div class="message-content">
-                    <div class="typing-indicator">
-                        <div class="typing-dot"></div>
-                        <div class="typing-dot"></div>
-                        <div class="typing-dot"></div>
-                    </div>
-                </div>
-            `;
-            container.appendChild(typing);
-            container.scrollTop = container.scrollHeight;
-        }
+                // Floating shapes
+                const shapes = [];
+                const geometries = [
+                    new THREE.IcosahedronGeometry(1, 0),
+                    new THREE.OctahedronGeometry(0.8, 0),
+                    new THREE.TetrahedronGeometry(0.9, 0),
+                    new THREE.TorusKnotGeometry(0.6, 0.2, 100, 16)
+                ];
 
-        function removeTyping() {
-            const typing = document.getElementById('typingIndicator');
-            if (typing) typing.remove();
-        }
-
-        function generateResponse(text) {
-            const lower = text.toLowerCase();
-            for (const [key, response] of Object.entries(botResponses)) {
-                if (lower.includes(key)) return response;
-            }
-            return botResponses.default;
-        }
-
-        function handleKeydown(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
-            }
-        }
-
-        function autoResize(textarea) {
-            textarea.style.height = 'auto';
-            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
-        }
-
-        // ========== INCOGNITO ==========
-        function toggleIncognito() {
-            isIncognito = !isIncognito;
-            const toggle = document.getElementById('incognitoToggle');
-            const badge = document.getElementById('incognitoBadge');
-            
-            if (isIncognito) {
-                toggle.classList.add('active');
-                badge.classList.remove('hidden');
-                document.getElementById('inputFooter').textContent = 'Incognito mode active — consultations are not saved';
-            } else {
-                toggle.classList.remove('active');
-                badge.classList.add('hidden');
-                document.getElementById('inputFooter').textContent = 'Dr. Homeo can make mistakes. Consult a real doctor for serious conditions.';
-            }
-        }
-
-        // ========== AUTH SYSTEM ==========
-        function openAuth() {
-            document.getElementById('authModal').classList.add('show');
-        }
-
-        function closeAuth() {
-            document.getElementById('authModal').classList.remove('show');
-        }
-
-        function toggleAuthMode() {
-            isAuthMode = isAuthMode === 'signin' ? 'signup' : 'signin';
-            const title = document.getElementById('authTitle');
-            const subtitle = document.getElementById('authSubtitle');
-            const submit = document.getElementById('authSubmit');
-            const nameGroup = document.getElementById('nameGroup');
-            const toggleText = document.getElementById('authToggleText');
-            const toggleLink = document.getElementById('authToggleLink');
-
-            if (isAuthMode === 'signup') {
-                title.textContent = 'Create Account';
-                subtitle.textContent = 'Start your homeopathic AI journey';
-                submit.textContent = 'Sign Up';
-                nameGroup.style.display = 'block';
-                toggleText.textContent = 'Already have an account?';
-                toggleLink.textContent = 'Sign In';
-            } else {
-                title.textContent = 'Welcome Back';
-                subtitle.textContent = 'Sign in to access your consultation history';
-                submit.textContent = 'Sign In';
-                nameGroup.style.display = 'none';
-                toggleText.textContent = "Don't have an account?";
-                toggleLink.textContent = 'Sign Up';
-            }
-        }
-
-        function handleAuth(e) {
-            e.preventDefault();
-            const email = document.getElementById('authEmail').value;
-            const name = document.getElementById('authName').value || email.split('@')[0];
-            
-            user = { name, email, plan: 'Pro' };
-            document.getElementById('userName').textContent = name;
-            document.getElementById('userPlan').textContent = 'Pro Plan';
-            document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
-            
-            closeAuth();
-        }
-
-        function socialAuth(provider) {
-            const names = { google: 'Google User', apple: 'Apple User' };
-            user = { name: names[provider], email: 'user@' + provider + '.com', plan: 'Pro' };
-            document.getElementById('userName').textContent = user.name;
-            document.getElementById('userPlan').textContent = 'Pro Plan';
-            document.getElementById('userAvatar').textContent = 'U';
-            closeAuth();
-        }
-
-        // ========== MODEL SYSTEM ==========
-        function changeModel() {
-            const select = document.getElementById('modelSelect');
-            currentModel = select.value;
-            const model = models[currentModel];
-            document.getElementById('modelBadge').textContent = model.badge;
-            document.getElementById('chatSubtitle').textContent = model.name + ' • ' + model.desc;
-        }
-
-        // ========== UTILITIES ==========
-        function exportChat() {
-            if (!currentChatId) {
-                alert('Start a consultation first to export');
-                return;
-            }
-            const chat = chats.find(c => c.id === currentChatId);
-            const data = `Dr. Homeo Consultation\nDate: ${new Date().toLocaleString()}\n\nTopic: ${chat.title}\nModel: ${models[currentModel].name}\n\n[Consultation data would be exported here]`;
-            
-            const blob = new Blob([data], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `consultation-${chat.id}.txt`;
-            a.click();
-        }
-
-        function shareChat() {
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Dr. Homeo Consultation',
-                    text: 'Check out my homeopathic consultation with Dr. Homeo AI',
-                    url: window.location.href
+                const material = new THREE.MeshPhongMaterial({
+                    color: 0x10b981,
+                    emissive: 0x10b981,
+                    emissiveIntensity: 0.2,
+                    shininess: 100,
+                    transparent: true,
+                    opacity: 0.6,
+                    wireframe: true
                 });
-            } else {
-                navigator.clipboard.writeText(window.location.href);
-                alert('Link copied to clipboard!');
+
+                for (let i = 0; i < 8; i++) {
+                    const mesh = new THREE.Mesh(geometries[i % geometries.length], material.clone());
+                    mesh.position.set(
+                        (Math.random() - 0.5) * 15,
+                        (Math.random() - 0.5) * 10,
+                        (Math.random() - 0.5) * 10 - 5
+                    );
+                    mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+                    mesh.userData = {
+                        rotSpeed: {
+                            x: (Math.random() - 0.5) * 0.01,
+                            y: (Math.random() - 0.5) * 0.01
+                        },
+                        floatSpeed: Math.random() * 0.002 + 0.001,
+                        floatOffset: Math.random() * Math.PI * 2
+                    };
+                    shapes.push(mesh);
+                    scene.add(mesh);
+                }
+
+                // Particles
+                const particlesGeometry = new THREE.BufferGeometry();
+                const particlesCount = 300;
+                const posArray = new Float32Array(particlesCount * 3);
+                
+                for (let i = 0; i < particlesCount * 3; i++) {
+                    posArray[i] = (Math.random() - 0.5) * 20;
+                }
+                
+                particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                const particlesMaterial = new THREE.PointsMaterial({
+                    size: 0.03,
+                    color: 0x10b981,
+                    transparent: true,
+                    opacity: 0.4
+                });
+                const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+                scene.add(particles);
+
+                camera.position.z = 5;
+
+                // Mouse interaction
+                let mouseX = 0, mouseY = 0;
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+                });
+
+                // Animation
+                const animate = () => {
+                    requestAnimationFrame(animate);
+                    
+                    const time = Date.now() * 0.001;
+                    
+                    shapes.forEach((shape, i) => {
+                        shape.rotation.x += shape.userData.rotSpeed.x;
+                        shape.rotation.y += shape.userData.rotSpeed.y;
+                        shape.position.y += Math.sin(time + shape.userData.floatOffset) * 0.002;
+                        
+                        // Mouse parallax
+                        shape.position.x += (mouseX * 0.5 - shape.position.x) * 0.01;
+                        shape.position.y += (-mouseY * 0.5 - shape.position.y) * 0.01;
+                    });
+
+                    particles.rotation.y = time * 0.05;
+                    particles.rotation.x = mouseY * 0.1;
+
+                    renderer.render(scene, camera);
+                };
+
+                animate();
+
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+
+                this.scene = scene;
+                this.material = material;
+                this.particlesMaterial = particlesMaterial;
+            },
+
+            updateTheme(theme) {
+                const colors = {
+                    dark: 0x10b981,
+                    light: 0x059669,
+                    midnight: 0x818cf8,
+                    forest: 0x34d399,
+                    ocean: 0x38bdf8,
+                    sunset: 0xf97316
+                };
+                const color = colors[theme] || colors.dark;
+                
+                if (this.material) {
+                    this.material.color.setHex(color);
+                    this.material.emissive.setHex(color);
+                }
+                if (this.particlesMaterial) {
+                    this.particlesMaterial.color.setHex(color);
+                }
             }
-        }
+        };
+
+        // ==================== APP ====================
+        const app = {
+            data: {
+                chats: [],
+                currentChat: null,
+                user: null,
+                settings: { theme: 'dark', model: 'gpt4' },
+                incognito: false,
+                models: {
+                    gpt4: { name: 'GPT-4', icon: '🧠', desc: 'Clinical & structured' },
+                    claude: { name: 'Claude 3', icon: '🌙', desc: 'Thoughtful & gentle' },
+                    gemini: { name: 'Gemini Pro', icon: '♊', desc: 'Direct & efficient' },
+                    llama: { name: 'Llama 3', icon: '🦙', desc: 'Warm & conversational' },
+                    homeo: { name: 'HomeoGPT', icon: '🌿', desc: 'Homeopathic specialist' }
+                }
+            },
+
+            init() {
+                this.loadData();
+                this.renderChats();
+                this.updateUI();
+                this.setupTextarea();
+                
+                // Close dropdowns on outside click
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.model-selector')) {
+                        document.getElementById('modelDropdown').classList.remove('open');
+                    }
+                });
+
+                // Hide loader
+                setTimeout(() => {
+                    document.getElementById('loader').classList.add('hidden');
+                }, 1200);
+
+                // Init 3D
+                scene3D.init();
+            },
+
+            loadData() {
+                try {
+                    const chats = localStorage.getItem('drhomeo_chats');
+                    const user = localStorage.getItem('drhomeo_user');
+                    const settings = localStorage.getItem('drhomeo_settings');
+                    
+                    if (chats) this.data.chats = JSON.parse(chats);
+                    if (user) this.data.user = JSON.parse(user);
+                    if (settings) this.data.settings = { ...this.data.settings, ...JSON.parse(settings) };
+                    
+                    document.documentElement.setAttribute('data-theme', this.data.settings.theme);
+                    scene3D.updateTheme(this.data.settings.theme);
+                } catch (e) {
+                    console.error('Load error:', e);
+                }
+            },
+
+            saveData() {
+                if (this.data.incognito) return;
+                try {
+                    localStorage.setItem('drhomeo_chats', JSON.stringify(this.data.chats));
+                    localStorage.setItem('drhomeo_settings', JSON.stringify(this.data.settings));
+                    if (this.data.user) {
+                        localStorage.setItem('drhomeo_user', JSON.stringify(this.data.user));
+                    }
+                } catch (e) {
+                    console.error('Save error:', e);
+                }
+            },
+
+            // ==================== CHAT MANAGEMENT ====================
+            newChat() {
+                const chat = {
+                    id: Date.now().toString(),
+                    title: 'New Consultation',
+                    messages: [],
+                    model: this.data.settings.model,
+                    createdAt: Date.now(),
+                    updatedAt: Date.now(),
+                    incognito: this.data.incognito
+                };
+                
+                this.data.chats.unshift(chat);
+                this.data.currentChat = chat;
+                this.saveData();
+                this.renderChats();
+                this.showChat(chat);
+                this.showToast(this.data.incognito ? 'Incognito consultation started' : 'New consultation started');
+            },
+
+            showChat(chat) {
+                this.data.currentChat = chat;
+                this.renderChats();
+                
+                const emptyState = document.getElementById('emptyState');
+                const messagesContainer = document.getElementById('messagesContainer');
+                
+                if (!chat || chat.messages.length === 0) {
+                    emptyState.style.display = 'flex';
+                    messagesContainer.style.display = 'none';
+                    document.getElementById('chatArea').scrollTop = 0;
+                } else {
+                    emptyState.style.display = 'none';
+                    messagesContainer.style.display = 'flex';
+                    messagesContainer.style.flexDirection = 'column';
+                    messagesContainer.style.gap = '24px';
+                    this.renderMessages(chat);
+                }
+                
+                // Update model to chat's model
+                if (chat && chat.model) {
+                    this.selectModel(chat.model, false);
+                }
+            },
+
+            renderMessages(chat) {
+                const container = document.getElementById('messagesContainer');
+                container.innerHTML = '';
+                
+                chat.messages.forEach((msg, index) => {
+                    const div = document.createElement('div');
+                    div.className = `message ${msg.role}`;
+                    
+                    const avatar = msg.role === 'user' 
+                        ? (this.data.user ? this.data.user.name.charAt(0).toUpperCase() : 'You')
+                        : this.data.models[msg.model]?.icon || '🤖';
+                    
+                    const time = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    
+                    div.innerHTML = `
+                        <div class="message-avatar">${avatar}</div>
+                        <div class="message-content">
+                            <div class="message-bubble">
+                                ${msg.role === 'assistant' ? marked.parse(msg.content) : this.escapeHtml(msg.content).replace(/\n/g, '<br>')}
+                            </div>
+                            <div class="message-meta">
+                                ${msg.role === 'assistant' ? `<span class="model-badge">${this.data.models[msg.model]?.name || 'AI'}</span>` : ''}
+                                <span>${time}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(div);
+                });
+
+                // Highlight code
+                container.querySelectorAll('pre code').forEach((block) => {
+                    hljs.highlightElement(block);
+                });
+
+                // Scroll to bottom
+                const chatArea = document.getElementById('chatArea');
+                chatArea.scrollTop = chatArea.scrollHeight;
+            },
+
+            renderChats() {
+                const list = document.getElementById('chatsList');
+                const search = document.getElementById('searchChats').value.toLowerCase();
+                
+                let chats = this.data.chats;
+                if (search) {
+                    chats = chats.filter(c => c.title.toLowerCase().includes(search));
+                }
+                
+                list.innerHTML = '';
+                
+                chats.forEach(chat => {
+                    const div = document.createElement('div');
+                    div.className = `chat-item ${this.data.currentChat?.id === chat.id ? 'active' : ''} ${chat.incognito ? 'incognito' : ''}`;
+                    div.onclick = () => this.showChat(chat);
+                    
+                    const time = new Date(chat.updatedAt).toLocaleDateString([], { month: 'short', day: 'numeric' });
+                    
+                    div.innerHTML = `
+                        <div class="chat-info">
+                            <div class="chat-title">${this.escapeHtml(chat.title)}</div>
+                            <div class="chat-meta">${chat.messages.length} messages • ${time}${chat.incognito ? ' • Incognito' : ''}</div>
+                        </div>
+                        <div class="chat-delete" onclick="event.stopPropagation(); app.deleteChat('${chat.id}')">🗑</div>
+                    `;
+                    
+                    list.appendChild(div);
+                });
+            },
+
+            deleteChat(id) {
+                if (!confirm('Delete this consultation?')) return;
+                this.data.chats = this.data.chats.filter(c => c.id !== id);
+                if (this.data.currentChat?.id === id) {
+                    this.data.currentChat = null;
+                    this.showChat(null);
+                }
+                this.saveData();
+                this.renderChats();
+                this.showToast('Consultation deleted');
+            },
+
+            searchChats(query) {
+                this.renderChats();
+            },
+
+            // ==================== MESSAGING ====================
+            async sendMessage() {
+                const input = document.getElementById('messageInput');
+                const content = input.value.trim();
+                if (!content) return;
+
+                input.value = '';
+                input.style.height = 'auto';
+
+                if (!this.data.currentChat) {
+                    this.newChat();
+                }
+
+                const chat = this.data.currentChat;
+                
+                // User message
+                const userMsg = {
+                    id: Date.now(),
+                    role: 'user',
+                    content: content,
+                    timestamp: Date.now()
+                };
+                chat.messages.push(userMsg);
+                chat.title = this.generateTitle(content);
+                chat.updatedAt = Date.now();
+                
+                this.saveData();
+                this.renderMessages(chat);
+                this.renderChats();
+
+                // Show typing
+                this.showTyping();
+
+                // Simulate AI response
+                await this.simulateResponse(chat, content);
+            },
+
+            showTyping() {
+                const container = document.getElementById('messagesContainer');
+                const typing = document.createElement('div');
+                typing.className = 'message assistant';
+                typing.id = 'typingIndicator';
+                typing.innerHTML = `
+                    <div class="message-avatar">${this.data.models[this.data.settings.model]?.icon || '🤖'}</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <div class="typing-indicator">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(typing);
+                document.getElementById('chatArea').scrollTop = document.getElementById('chatArea').scrollHeight;
+            },
+
+            hideTyping() {
+                const typing = document.getElementById('typingIndicator');
+                if (typing) typing.remove();
+            },
+
+            async simulateResponse(chat, userContent) {
+                const delay = 1500 + Math.random() * 2000;
+                await new Promise(r => setTimeout(r, delay));
+                
+                this.hideTyping();
+                
+                const model = this.data.settings.model;
+                const response = this.generateResponse(model, userContent);
+                
+                const assistantMsg = {
+                    id: Date.now(),
+                    role: 'assistant',
+                    content: response,
+                    model: model,
+                    timestamp: Date.now()
+                };
+                
+                chat.messages.push(assistantMsg);
+                chat.updatedAt = Date.now();
+                this.saveData();
+                this.renderMessages(chat);
+                this.renderChats();
+            },
+
+            generateResponse(model, input) {
+                const lower = input.toLowerCase();
+                
+                // Homeopathic knowledge base simulation
+                const remedies = {
+                    anxiety: '**Arsenicum Album** 30C or **Aconite** 200C for acute anxiety. Consider **Argentum Nitricum** for anticipatory anxiety with trembling.',
+                    headache: '**Belladonna** 200C for throbbing, right-sided headaches. **Nux Vomica** if triggered by stress, anger, or digestive issues. **Silicea** for chronic headaches starting from the occiput.',
+                    insomnia: '**Nux Vomica** for sleeplessness from mental activity. **Arsenicum Album** for restlessness with fear. **Passiflora** Q for nervous insomnia.',
+                    digestion: '**Nux Vomica** 30C for bloating, heartburn, irritability. **Pulsatilla** if worse from fatty foods, better from cold drinks. **Lycopodium** for gas and distension, worse 4-8 PM.',
+                    skin: '**Sulphur** 200C for itchy, burning eczema. **Graphites** for oozing, sticky discharge. **Petroleum** for winter-aggravated dryness and cracking.',
+                    fever: '**Aconite** 200C for sudden high fever with anxiety. **Belladonna** for hot, red, throbbing fever. **Bryonia** for fever with body aches, worse motion.',
+                    cough: '**Drosera** for barking cough, worse at night. **Spongia** for dry, croupy cough. **Ipecac** for cough with nausea and mucus.',
+                    depression: '**Aurum Metallicum** for deep depression with suicidal thoughts. **Natrum Muriaticum** for grief, isolation, worse from consolation. **Pulsatilla** for weepy, changeable mood.'
+                };
+
+                let remedy = '';
+                for (const [key, value] of Object.entries(remedies)) {
+                    if (lower.includes(key)) {
+                        remedy = value;
+                        break;
+                    }
+                }
+
+                const responses = {
+                    gpt4: remedy 
+                        ? `## Clinical Assessment\n\nBased on the symptoms described, the following repertorial analysis suggests:\n\n${remedy}\n\n### Dosage Protocol\n- Take 2 pills dry on the tongue\n- Frequency: Every 4-6 hours for acute cases; once daily for chronic\n- Avoid strong flavors (coffee, mint, camphor) 30 minutes before and after\n\n### Follow-up\nMonitor symptoms for 48 hours. If no improvement or aggravation occurs, reassess the case and consider the next remedy in the simillimum hierarchy.\n\n*Disclaimer: This is AI-generated guidance. Consult a licensed homeopathic practitioner for constitutional treatment.*`
+                        : `## Clinical Assessment\n\nThank you for providing your symptom profile. To establish a proper repertorial analysis, I need additional information:\n\n1. **Modalities** — What makes your symptoms better or worse? (time, temperature, position, food)\n2. **Concomitants** — What other symptoms accompany the main complaint?\n3. **Mental/Emotional State** — Any recent stress, grief, fears, or mood changes?\n4. **Physical Generals** — Thermal sensitivity, thirst, appetite, sleep patterns\n\nPlease provide these details for a more accurate remedy suggestion.`,
+
+                    claude: remedy
+                        ? `I appreciate you sharing this with me. Based on your description, I'm considering:\n\n${remedy}\n\nHomeopathy treats the individual, not just the disease name. The remedy selection above is based on the symptom picture you've described, but a truly constitutional prescription requires understanding you as a whole person — your emotional landscape, your physical reactions to the environment, and the unique ways your vital force expresses imbalance.\n\nWould you feel comfortable sharing more about your emotional state, sleep patterns, and any specific triggers or reliefs for your symptoms? This will help me refine the suggestion.`
+                        : `I hear you, and I want to help you find the right direction. To do this well, I need to understand the broader picture of your health.\n\nCould you tell me more about:\n- When did this begin, and what was happening in your life at that time?\n- What makes you feel better or worse?\n- How is your sleep, your appetite, your thirst?\n- What is your emotional temperament — are you anxious, irritable, withdrawn, or weepy?\n\nThese details are the heart of homeopathic prescribing.`,
+
+                    gemini: remedy
+                        ? `**Suggested Remedy:**\n${remedy}\n\n**Key Indications Matched:**\n- Symptom totality\n- Modalities described\n- General constitution\n\n**Next Steps:**\n1. Take remedy as directed\n2. Observe for 48 hours\n3. Report any changes (improvement, aggravation, new symptoms)\n4. Avoid antidotes: coffee, mint, camphor, strong essential oils\n\n**Note:** Constitutional prescription requires full case-taking. This is acute/therapeutic guidance only.`
+                        : `**Information Required for Analysis:**\n\n- Modalities (better/worse factors)\n- Concomitant symptoms\n- Mental/emotional symptoms\n- Physical generals (thermal, thirst, appetite)\n- Onset and causation\n\nProvide these for repertorization.`,
+
+                    llama: remedy
+                        ? `Hey there! Thanks for reaching out. Based on what you've shared, I'd suggest looking into:\n\n${remedy}\n\nTake it easy with the remedy — start with a lower potency like 30C and see how your body responds. Everyone reacts differently, and that's totally okay! \n\nMake sure you're not having coffee or mint right around the time you take it. And hey, if things feel a bit intense at first (homeopathic aggravation), that's sometimes part of the healing process, but don't hesitate to reach out if you're worried.\n\nHow long have you been dealing with this? And is there anything that makes it feel even a little bit better?`
+                        : `Hi! I'm here to help you find some natural relief. To point you in the right direction, could you share a bit more about yourself?\n\nLike:\n- What makes your symptoms better or worse?\n- How are you feeling emotionally lately?\n- Any weird sleep or food cravings?\n- When did this all start?\n\nThe more you share, the better I can match you with the right remedy. No rush, take your time!`,
+
+                    homeo: remedy
+                        ? `## 🔬 Homeopathic Repertorization\n\n**Simillimum Analysis:**\n${remedy}\n\n**Materia Medica Correlation:**\nThe remedy selected covers your physical generals and mental/emotional symptoms as described in the repertory rubrics. The symptom weighting favors this remedy based on:\n- Location & sensation\n- Modalities (aggravation/ameleriation)\n- Concomitants\n- Mental state\n\n**Potency Selection:**\n- 30C: Acute, recent onset, clear picture\n- 200C: Acute with intensity, or recent chronic flare\n- 1M: Deep chronic, well-indicated\n\n**Administration:**\n- Single dose, dry\n- Wait and watch (Hering's Law)\n- Do not repeat unless relapse or new symptom picture\n\n**Antidotes to Avoid:**\nCamphor, coffee (Coffea), mint (Mentha), strong perfumes, eucalyptus, dental work with strong local anesthesia.\n\n*Classical homeopathy follows the single remedy, minimum dose principle. Monitor the vital response.*`
+                        : `## 🌿 Constitutional Analysis Required\n\nTo complete the repertorization, please provide the following homeopathic data:\n\n### 1. Mental/Emotional Symptoms\n- Fears, anxieties, delusions, dreams\n- Mood, temperament, coping style\n- Sensitivity to external impressions\n\n### 2. Physical Generals\n- Thermal state (chilly/hot)\n- Thirst (quantity, temperature, frequency)\n- Appetite, cravings, aversions\n- Sleep position, dreams, unrefreshing sleep\n- Sweat (location, odor, staining)\n\n### 3. Particulars\n- Exact location, sensation, modality\n- Concomitants\n- Causation (never well since...)\n\n### 4. History\n- Family history of illness\n- Past suppressions (skin, discharge)\n- Vaccination history\n- Allopathic medications currently taking\n\nThis data will enable a complete repertorial analysis using Kent's or Synthesis repertory.`
+                };
+
+                return responses[model] || responses.gpt4;
+            },
+
+            generateTitle(content) {
+                return content.length > 30 ? content.substring(0, 30) + '...' : content;
+            },
+
+            sendSuggestion(text) {
+                document.getElementById('messageInput').value = text;
+                this.sendMessage();
+            },
+
+            handleKeydown(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    this.sendMessage();
+                }
+            },
+
+            setupTextarea() {
+                const textarea = document.getElementById('messageInput');
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+                });
+            },
+
+            // ==================== MODELS ====================
+            toggleModelDropdown() {
+                document.getElementById('modelDropdown').classList.toggle('open');
+            },
+
+            selectModel(modelId, updateChat = true) {
+                this.data.settings.model = modelId;
+                
+                // Update UI
+                document.querySelectorAll('.model-option').forEach((el, i) => {
+                    el.classList.toggle('active', Object.keys(this.data.models)[i] === modelId);
+                });
+                
+                const model = this.data.models[modelId];
+                document.getElementById('currentModelIcon').textContent = model.icon;
+                document.getElementById('currentModelName').textContent = model.name;
+                document.getElementById('modelStatus').textContent = `${model.name} • Ready`;
+                
+                document.getElementById('modelDropdown').classList.remove('open');
+                
+                if (updateChat && this.data.currentChat) {
+                    this.data.currentChat.model = modelId;
+                    this.saveData();
+                }
+                
+                this.saveData();
+            },
+
+            // ==================== INCOGNITO ====================
+            toggleIncognito() {
+                this.data.incognito = !this.data.incognito;
+                const toggle = document.getElementById('incognitoToggle');
+                toggle.classList.toggle('active', this.data.incognito);
+                
+                if (this.data.incognito) {
+                    this.showToast('Incognito mode ON — chats will not be saved');
+                } else {
+                    this.showToast('Incognito mode OFF — chats will be saved');
+                }
+            },
+
+            // ==================== THEME ====================
+            toggleTheme() {
+                const themes = ['dark', 'light', 'midnight', 'forest', 'ocean', 'sunset'];
+                const current = document.documentElement.getAttribute('data-theme') || 'dark';
+                const next = themes[(themes.indexOf(current) + 1) % themes.length];
+                this.setTheme(next);
+            },
+
+            setTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                this.data.settings.theme = theme;
+                this.saveData();
+                
+                document.querySelectorAll('.theme-card').forEach(el => {
+                    el.classList.toggle('active', el.getAttribute('onclick').includes(theme));
+                });
+                
+                scene3D.updateTheme(theme);
+                this.showToast(`Theme: ${theme.charAt(0).toUpperCase() + theme.slice(1)}`);
+            },
+
+            // ==================== AUTH ====================
+            toggleAuthModal() {
+                const modal = document.getElementById('authModal');
+                modal.classList.toggle('active');
+                this.showSignIn();
+            },
+
+            showSignIn() {
+                document.getElementById('signInForm').style.display = 'block';
+                document.getElementById('signUpForm').style.display = 'none';
+            },
+
+            showSignUp() {
+                document.getElementById('signInForm').style.display = 'none';
+                document.getElementById('signUpForm').style.display = 'block';
+            },
+
+            signIn() {
+                const email = document.getElementById('signInEmail').value;
+                const password = document.getElementById('signInPassword').value;
+                
+                if (!email || !password) {
+                    this.showToast('Please fill all fields');
+                    return;
+                }
+                
+                // Simulate auth
+                this.data.user = { name: email.split('@')[0], email };
+                this.saveData();
+                this.updateUI();
+                this.toggleAuthModal();
+                this.showToast('Welcome back, Dr. ' + this.data.user.name);
+            },
+
+            signUp() {
+                const name = document.getElementById('signUpName').value;
+                const email = document.getElementById('signUpEmail').value;
+                const password = document.getElementById('signUpPassword').value;
+                
+                if (!name || !email || !password) {
+                    this.showToast('Please fill all fields');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    this.showToast('Password must be at least 8 characters');
+                    return;
+                }
+                
+                this.data.user = { name, email };
+                this.saveData();
+                this.updateUI();
+                this.toggleAuthModal();
+                this.showToast('Account created successfully');
+            },
+
+            updateUI() {
+                const user = this.data.user;
+                const avatar = document.getElementById('userAvatar');
+                const name = document.getElementById('userName');
+                const authBtn = document.getElementById('authBtn');
+                
+                if (user) {
+                    avatar.textContent = user.name.charAt(0).toUpperCase();
+                    name.textContent = user.name;
+                    authBtn.textContent = 'Account';
+                } else {
+                    avatar.textContent = '?';
+                    name.textContent = 'Sign In';
+                    authBtn.textContent = 'Sign In';
+                }
+            },
+
+            // ==================== SETTINGS ====================
+            toggleSettings() {
+                document.getElementById('settingsPanel').classList.toggle('open');
+            },
+
+            clearAllData() {
+                if (!confirm('Delete ALL data? This cannot be undone.')) return;
+                
+                localStorage.removeItem('drhomeo_chats');
+                localStorage.removeItem('drhomeo_user');
+                localStorage.removeItem('drhomeo_settings');
+                
+                this.data.chats = [];
+                this.data.currentChat = null;
+                this.data.user = null;
+                this.data.settings = { theme: 'dark', model: 'gpt4' };
+                
+                this.renderChats();
+                this.showChat(null);
+                this.updateUI();
+                this.toggleSettings();
+                this.showToast('All data cleared');
+            },
+
+            // ==================== SIDEBAR ====================
+            toggleSidebar() {
+                document.getElementById('sidebar').classList.toggle('open');
+            },
+
+            // ==================== UTILS ====================
+            showToast(message) {
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.innerHTML = `<span>✓</span> ${message}`;
+                container.appendChild(toast);
+                
+                setTimeout(() => toast.remove(), 3000);
+            },
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => app.init());
     </script>
 </body>
 </html>
